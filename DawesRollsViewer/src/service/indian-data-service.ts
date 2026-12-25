@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, isDevMode } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { Indian } from '../model/indian';
 
@@ -7,7 +7,9 @@ import { Indian } from '../model/indian';
   providedIn: 'root'
 })
 export class IndianDataService {
-  public baseUrl ="https://localhost:7103/DawesRollViewer";  // development url
+  isDebug = isDevMode();
+  public baseUrl ="";
+ // public baseUrl ="https://localhost:7103/DawesRollViewer";  // development url
  // public baseUrl ="https://mysoftware-production.up.railway.app/DawesRollViewer"; // production url
   public getAllIndiansURL ="GetAllIndians";
   public getAllCherokeeIndiansURL ="GetAllCherokeeIndians";
@@ -25,6 +27,16 @@ export class IndianDataService {
   constructor(private httpClient: HttpClient) { 
     this._httpClient = httpClient;
   }
+
+  ngOnInit() {
+    if (isDevMode()) {
+      this.baseUrl = "https://localhost:7103/DawesRollViewer"; 
+    } else {
+      // Production-only logic
+      this.baseUrl = "https://mysoftware-production.up.railway.app/DawesRollViewer";
+    }
+  }
+
 
   getCherokeeIndianByID(jobID: number, errorMessage?: string) :  Observable<Indian> | undefined {
     let headers = new HttpHeaders();
