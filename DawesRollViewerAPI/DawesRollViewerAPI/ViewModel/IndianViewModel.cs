@@ -3,7 +3,7 @@ using static DawesRollViewerAPI.Enum.DRVEnum;
 
 namespace DawesRollViewerAPI.ViewModel
 {
-    public class IndiansViewModel
+    public class IndianViewModel
     {
         [BindProperty(BinderType = typeof(int), Name = "ID", SupportsGet = true)]
         public int ID { get; set; }
@@ -21,47 +21,52 @@ namespace DawesRollViewerAPI.ViewModel
         public string FirstName { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "MiddleName", SupportsGet = true)]
-        public string ? MiddleName { get; set; }
+        public string? MiddleName { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "Suffix", SupportsGet = true)]
-        public string ? Suffix { get; set; }
+        public string? Suffix { get; set; }
 
         [BindProperty(Name = "Age", SupportsGet = true)]
-        public int ? Age { get; set; }
+        public int? Age { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "YearOrYears", SupportsGet = true)]
         // public YearOrYears Year { get; set; }
-        public string ? Year { get; set; }
+        public string? Year { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "Sex", SupportsGet = true)]
-       // public Sex Sex { get; set; }
-        public string ? Sex { get; set; }
+        // public Sex Sex { get; set; }
+        public string? Sex { get; set; }
+
+
+        [BindProperty(BinderType = typeof(Nullable), Name = "Source", SupportsGet = true)]
+        public string? Source { get; set; }
+
+    }
+
+    public class DawesRollIndianViewModel : IndianViewModel
+    {
 
         [BindProperty(Name = "Blood", SupportsGet = true)]
-        public string ? Blood { get; set; }
+        public string? Blood { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "Relationship", SupportsGet = true)]
         // public Relationship Relationship { get; set; }
-        public string ? Relationship { get; set; }
+        public string? Relationship { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "RollNum", SupportsGet = true)]
-        public int ? RollNum { get; set; }
+        public int? RollNum { get; set; }
 
-        [BindProperty(BinderType = typeof(Nullable), Name = "Source", SupportsGet = true)]
-        public string ? Source { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "Decision", SupportsGet = true)]
+        public string? Decision { get; set; }
 
-        [BindProperty(BinderType = typeof(Nullable), Name = "Link", SupportsGet = true)]
-        public string? Link { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "CardLink", SupportsGet = true)]
+        public string? CardLink { get; set; }
 
-
-        [BindProperty(BinderType = typeof(Nullable), Name = "ImageName", SupportsGet = true)]
-        public string? ImageName { get; set; }
-
-
-        [BindProperty(BinderType = typeof(Nullable), Name = "ImageBinary", SupportsGet = true)]
-        public byte[]? ImageBinary { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "DocketLink", SupportsGet = true)]
+        public string? DocketLink { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "TribeRelationship", SupportsGet = true)]
         public string? TribeRelationship { get; set; }
+
     }
 }

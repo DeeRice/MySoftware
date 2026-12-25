@@ -5,7 +5,9 @@ namespace DawesRollViewerAPI.Interface
 {
     public interface IMapping
     {
-        IndiansViewModel MapEntityToViewModel(Indians indian);
-        Indians MapViewModelToEntity(IndiansViewModel indianViewModel);
+        IndianViewModel MapEntityToViewModel(Indian indian);
+        DawesRollIndianViewModel MapDawesRollEntityToDawesRollViewModel(DawesRollIndian indian);
+        Indian MapViewModelToEntity(IndianViewModel indianViewModel);
+        DawesRollIndian MapDawesRollViewModelToDawesRollEntity(DawesRollIndianViewModel indianViewModel);
     }
 }

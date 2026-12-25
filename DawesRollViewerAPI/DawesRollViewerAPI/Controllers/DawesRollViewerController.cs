@@ -114,7 +114,7 @@ namespace DawesRollViewerAPI.Controllers
         [HttpGet]
         public async Task<JsonResult> GetAllCherokeeIndians()
         {
-            var listOfAllCherokeeIndians = new List<IndiansViewModel>();
+            var listOfAllCherokeeIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllCherokeeIndians();
             result.ForEach(x =>
             {
@@ -127,7 +127,7 @@ namespace DawesRollViewerAPI.Controllers
         [HttpGet]
         public async Task<JsonResult> GetAllChickasawIndians()
         {
-            var listOfAllChickasawIndians = new List<IndiansViewModel>();
+            var listOfAllChickasawIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllChickasawIndians();
             result.ForEach(x =>
             {
@@ -140,7 +140,7 @@ namespace DawesRollViewerAPI.Controllers
         [HttpGet]
         public async Task<JsonResult> GetAllChoctawIndians()
         {
-            var listOfAllChoctawIndians = new List<IndiansViewModel>();
+            var listOfAllChoctawIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllChoctawIndians();
             result.ForEach(x =>
             {
@@ -153,7 +153,7 @@ namespace DawesRollViewerAPI.Controllers
         [HttpGet]
         public async Task<JsonResult> GetAllCreekIndians()
         {
-            var listOfAllCreekIndians = new List<IndiansViewModel>();
+            var listOfAllCreekIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllCreekIndians();
             result.ForEach(x =>
             {
@@ -166,7 +166,7 @@ namespace DawesRollViewerAPI.Controllers
         [HttpGet]
         public async Task<JsonResult> GetAllIndians()
         {
-            var listOfAllIndians = new List<IndiansViewModel>();
+            var listOfAllIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllIndians();
             result.ForEach(x =>
             {
@@ -179,7 +179,7 @@ namespace DawesRollViewerAPI.Controllers
         [HttpGet]
         public async Task<JsonResult> GetAllSeminoleIndians()
         {
-            var listOfAllSeminoleIndians = new List<IndiansViewModel>();
+            var listOfAllSeminoleIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllSeminoleIndians();
             result.ForEach(x =>
             {
@@ -192,7 +192,7 @@ namespace DawesRollViewerAPI.Controllers
         [HttpGet]
         public async Task<JsonResult> GetAllCatawbaIndians()
         {
-            var listOfAllCatawbaIndians = new List<IndiansViewModel>();
+            var listOfAllCatawbaIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllCatawbaIndians();
             result.ForEach(x =>
             {

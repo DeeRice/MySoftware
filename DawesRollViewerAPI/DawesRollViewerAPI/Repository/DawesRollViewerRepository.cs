@@ -121,9 +121,9 @@ namespace DawesRollViewerAPI.Repository
             return await _appDbContext.Catawba.ToListAsync();
         }
 
-        public async Task<List<Indians>> GetAllIndians()
+        public async Task<List<Indian>> GetAllIndians()
         {
-            var creek = _appDbContext.Creek.Select(x => new Indians 
+            var creek = _appDbContext.Creek.Select(x => new Indian 
             { 
               ID = x.ID, 
               Tribe = x.Tribe, 
@@ -134,7 +134,7 @@ namespace DawesRollViewerAPI.Repository
               Year= x.Year, 
               Source= x.Source 
             });
-            var cherokee = _appDbContext.Cherokee.Select(x => new Indians
+            var cherokee = _appDbContext.Cherokee.Select(x => new Indian
             {
                 ID = x.ID,
                 Tribe = x.Tribe,
@@ -145,7 +145,7 @@ namespace DawesRollViewerAPI.Repository
                 Year = x.Year,
                 Source = x.Source
             });
-            var choctaw = _appDbContext.Choctaw.Select(x => new Indians
+            var choctaw = _appDbContext.Choctaw.Select(x => new Indian
             {
                 ID = x.ID,
                 Tribe = x.Tribe,
@@ -156,7 +156,7 @@ namespace DawesRollViewerAPI.Repository
                 Year = x.Year,
                 Source = x.Source
             });
-            var chickasaw = _appDbContext.Chickasaw.Select(x => new Indians
+            var chickasaw = _appDbContext.Chickasaw.Select(x => new Indian
             {
                 ID = x.ID,
                 Tribe = x.Tribe,
@@ -167,7 +167,7 @@ namespace DawesRollViewerAPI.Repository
                 Year = x.Year,
                 Source = x.Source
             });
-            var seminole = _appDbContext.Seminole.Select(x => new Indians
+            var seminole = _appDbContext.Seminole.Select(x => new Indian
             {
                 ID = x.ID,
                 Tribe = x.Tribe,
@@ -178,7 +178,7 @@ namespace DawesRollViewerAPI.Repository
                 Year = x.Year,
                 Source = x.Source
             });
-            var catawba = _appDbContext.Catawba.Select(x => new Indians
+            var catawba = _appDbContext.Catawba.Select(x => new Indian
             {
                 ID = x.ID,
                 Tribe = x.Tribe,

@@ -4,7 +4,7 @@ using static DawesRollViewerAPI.Enum.DRVEnum;
 
 namespace DawesRollViewerAPI.Model
 {
-    public class Indians
+    public class Indian
     {
         [Required]
         [Key, Column(Order = 0)]
@@ -27,64 +27,60 @@ namespace DawesRollViewerAPI.Model
         [Key, Column(Order = 4)]
         public string FirstName { get; set; }
 
-        public string ? MiddleName { get; set; }
-        public string ? Suffix { get; set; }
+        public string? MiddleName { get; set; }
+        public string? Suffix { get; set; }
 
-        public int ? Age { get; set; }
-        //        public YearOrYears Year { get; set; }
-        //        public Sex Sex { get; set; }
+        public int? Age { get; set; }
 
-        
-        public string ? Year { get; set; }
+        public string? Year { get; set; }
 
-        
-        public string ? Sex { get; set; }
+        public string? Sex { get; set; }
 
+        public string? Source { get; set; }
 
+    }
+
+    public class DawesRollIndian : Indian
+    {
+        public DawesRollIndian() { }
         // percentage
-        public string ? Blood { get; set; }
+        public string? Blood { get; set; }
 
+        //  public Relationship Relationship { get; set; }
+        public string? Relationship { get; set; }
+        public int? RollNum { get; set; }
 
-      //  public Relationship Relationship { get; set; }
-        public string ? Relationship { get; set; }
+        public string? CardLink { get; set; }
 
+        public string? DocketLink { get; set; }
 
-        public int ? RollNum { get; set; }
-
-
-        public string ? Source { get; set; }
-
-        public string? Link { get; set; }
-
-        public string? ImageName { get; set; }
-
-        public byte[]? ImageBinary { get; set; }
+        public string? Decision { get; set; }
 
         public string? TribeRelationship { get; set; }
     }
 
-    public class Cherokee : Indians
+    public class Cherokee : DawesRollIndian
     {
         public Cherokee() { }
     }
-    public class Choctaw : Indians
+    public class Choctaw : DawesRollIndian
     {
         public Choctaw() { }
     }
-    public class Chickasaw : Indians
+    public class Chickasaw : DawesRollIndian
     {
         public Chickasaw() { }
     }
-    public class Creek : Indians
+    public class Creek : DawesRollIndian
     {
         public Creek() { }
     }
-    public class Seminole : Indians
+    public class Seminole : DawesRollIndian
     {
         public Seminole() { }
     }
 
-    public class Catawba : Indians
+    public class Catawba : Indian
     {
         public Catawba() { }
     }
