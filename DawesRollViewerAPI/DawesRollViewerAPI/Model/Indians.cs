@@ -83,4 +83,9 @@ namespace DawesRollViewerAPI.Model
     {
         public Seminole() { }
     }
+
+    public class Catawba : Indians
+    {
+        public Catawba() { }
+    }
 }

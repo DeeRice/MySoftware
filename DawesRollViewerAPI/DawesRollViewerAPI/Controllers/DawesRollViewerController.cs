@@ -95,6 +95,20 @@ namespace DawesRollViewerAPI.Controllers
             return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
         }
 
+        // GET: DawesRollViewer/GetCatawbaIndianByID
+        [HttpGet]
+        public async Task<JsonResult> GetCatawbaIndianByID(int? IndianID)
+        {
+
+            var indianViewModel = _mapper.MapEntityToViewModel(await _IDawesRollViewerRepository.GetCatawbaIndianByID(IndianID));
+            if (indianViewModel == null)
+            {
+
+                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
+            }
+
+            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+        }
 
         // GET: DawesRollViewer/GetAllCherokeeIndians
         [HttpGet]
@@ -172,6 +186,19 @@ namespace DawesRollViewerAPI.Controllers
                 listOfAllSeminoleIndians.Add(_mapper.MapEntityToViewModel(x));
             });
             return new JsonResult(JsonConvert.SerializeObject(listOfAllSeminoleIndians));
+        }
+
+        // GET: DawesRollViewer/GetAllCatawbaIndians
+        [HttpGet]
+        public async Task<JsonResult> GetAllCatawbaIndians()
+        {
+            var listOfAllCatawbaIndians = new List<IndiansViewModel>();
+            var result = await _IDawesRollViewerRepository.GetAllCatawbaIndians();
+            result.ForEach(x =>
+            {
+                listOfAllCatawbaIndians.Add(_mapper.MapEntityToViewModel(x));
+            });
+            return new JsonResult(JsonConvert.SerializeObject(listOfAllCatawbaIndians));
         }
     }
 }
