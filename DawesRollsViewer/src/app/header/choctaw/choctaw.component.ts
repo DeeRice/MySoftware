@@ -1,4 +1,4 @@
-import { Component, ElementRef, Inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEvent } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
@@ -21,6 +21,7 @@ import { Observable, map } from 'rxjs';
       RouterLinkActive],
     providers: [IndianDataService, ExcelDataService, MessageService, ConfirmationService],
     templateUrl: './choctaw.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./choctaw.component.scss']
 })
 export class ChoctawComponent {

@@ -1,6 +1,6 @@
 <div class="card">
     <p-table #choctaw [value]="(listofIndians$ | async) ?? []" 
-    [columns]="_appService?.addIndianTitles"  
+    [columns]="$safeNavigationMigration(_appService?.addIndianTitles)"  
     [paginator]="true"
     [rows]="rows"
     [first]="first" 
@@ -34,7 +34,7 @@
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-indian>
-            <tr [ngClass]="getRowClass(indian?.LastName)">
+            <tr [ngClass]="getRowClass($safeNavigationMigration(indian?.LastName))">
                 <td><a [routerLink]="['/app-indian-details']" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="goToDetailPage(indian?.ID.toString(), indian?.Tribe.toString())">{{indian?.ID}}</a></td>
                 <td>{{ indian?.Tribe }}</td>
                 <td>{{ indian?.Page }}</td>
@@ -45,7 +45,7 @@
                 <td>{{ indian?.Age }}</td>
                 <td>{{ indian?.Year }}</td>
                 <td>{{ indian?.Sex  }}</td>
-                <td class="redtext">{{ calculateBloodPercentage(indian?.Blood) }}</td>
+                <td class="redtext">{{ calculateBloodPercentage($safeNavigationMigration(indian?.Blood)) }}</td>
                 <td class="orangetext">By {{ indian?.Relationship }}</td>
                 <td>{{ indian?.RollNum }}</td>
                 <td>{{ indian?.Source }}</td>

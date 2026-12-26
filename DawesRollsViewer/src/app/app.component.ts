@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterModule, RouterOutlet } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HeaderComponent } from './header/header.component';
@@ -24,6 +24,7 @@ import { ButtonModule } from 'primeng/button';
     providers: [NgbModal, /* AppService */ RouterModule, RouterOutlet, CommonModule, RouterLink,
         RouterLinkActive, FormsModule, BrowserAnimationsModule, TableModule, DatePickerModule, RouterModule, ButtonModule],
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'
 })
 export class AppComponent {

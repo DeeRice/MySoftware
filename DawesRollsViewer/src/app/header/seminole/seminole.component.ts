@@ -1,4 +1,4 @@
-import { Component, ElementRef, Inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEvent } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
@@ -20,6 +20,7 @@ import { Observable, map } from 'rxjs';
       RouterLinkActive],
     providers: [IndianDataService, MessageService, ConfirmationService, ExcelDataService],
     templateUrl: './seminole.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./seminole.component.scss']
 })
 export class SeminoleComponent {

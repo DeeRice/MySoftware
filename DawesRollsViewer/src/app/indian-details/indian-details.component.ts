@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { IndianDataService } from '../../service/indian-data-service';
@@ -24,6 +24,7 @@ import { Observable, map, switchMap } from 'rxjs';
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './indian-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./indian-details.component.scss']
 })
 export class IndianDetailsComponent {
