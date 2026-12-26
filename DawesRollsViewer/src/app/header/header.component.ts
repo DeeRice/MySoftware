@@ -8,6 +8,7 @@ import { IndianDataService } from '../../service/indian-data-service';
 import { AppService } from '../../service/app.service';
 import { FormsModule } from '@angular/forms';
 import { TabsModule } from 'primeng/tabs';
+import { TableModule } from 'primeng/table';
 
 @Component({
   selector: 'app-header',
@@ -17,6 +18,7 @@ import { TabsModule } from 'primeng/tabs';
     FormsModule,
     InputTextModule,
     TabsModule,
+    TableModule,
     RouterOutlet
   ],
   providers: [

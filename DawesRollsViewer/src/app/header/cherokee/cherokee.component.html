@@ -17,20 +17,20 @@
     (onPage)="pageChange($event)">
         <ng-template pTemplate="header">
             <tr>
-                <th pResizableColumn pSortableColumn="ID">ID  <p-sortIcon field="ID" /></th>
-                <th pResizableColumn pSortableColumn="Tribe">Tribe  <p-sortIcon field="Page" /></th>
-                <th pResizableColumn pSortableColumn="Page">Page  <p-sortIcon field="Page" /></th>
-                <th pResizableColumn pSortableColumn="LastName">LastName  <p-sortIcon field="LastName" /></th>
-                <th pResizableColumn pSortableColumn="FirstName">FirstName  <p-sortIcon field="FirstName" /></th>
-                <th pResizableColumn pSortableColumn="MiddleName">MiddleName  <p-sortIcon field="MiddleName" /></th>
-                <th pResizableColumn pSortableColumn="Suffix">Suffix  <p-sortIcon field="Suffix" /></th>
-                <th pResizableColumn pSortableColumn="Age">Age  <p-sortIcon field="Age" /></th>
-                <th pResizableColumn pSortableColumn="Year">Year  <p-sortIcon field="Year" /></th>
-                <th pResizableColumn pSortableColumn="Sex">Sex  <p-sortIcon field="Sex" /></th>
-                <th pResizableColumn pSortableColumn="Blood">Blood  <p-sortIcon field="Blood" /></th>
-                <th pResizableColumn pSortableColumn="Relationship">Relationship  <p-sortIcon field="Relationship" /></th>
-                <th pResizableColumn pSortableColumn="RollNum">RollNum  <p-sortIcon field="RollNum" /></th>
-                <th pResizableColumn pSortableColumn="Source">Source  <p-sortIcon field="Source" /></th>
+                <th pResizableColumn pSortableColumn="ID">ID  <p-sort-icon field="ID" /></th>
+                <th pResizableColumn pSortableColumn="Tribe">Tribe  <p-sort-icon field="Page" /></th>
+                <th pResizableColumn pSortableColumn="Page">Page  <p-sort-icon field="Page" /></th>
+                <th pResizableColumn pSortableColumn="LastName">LastName  <p-sort-icon field="LastName" /></th>
+                <th pResizableColumn pSortableColumn="FirstName">FirstName  <p-sort-icon field="FirstName" /></th>
+                <th pResizableColumn pSortableColumn="MiddleName">MiddleName  <p-sort-icon field="MiddleName" /></th>
+                <th pResizableColumn pSortableColumn="Suffix">Suffix  <p-sort-icon field="Suffix" /></th>
+                <th pResizableColumn pSortableColumn="Age">Age  <p-sort-icon field="Age" /></th>
+                <th pResizableColumn pSortableColumn="Year">Year  <p-sort-icon field="Year" /></th>
+                <th pResizableColumn pSortableColumn="Sex">Sex  <p-sort-icon field="Sex" /></th>
+                <th pResizableColumn pSortableColumn="Blood">Blood  <p-sort-icon field="Blood" /></th>
+                <th pResizableColumn pSortableColumn="Relationship">Relationship  <p-sort-icon field="Relationship" /></th>
+                <th pResizableColumn pSortableColumn="RollNum">RollNum  <p-sort-icon field="RollNum" /></th>
+                <th pResizableColumn pSortableColumn="Source">Source  <p-sort-icon field="Source" /></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-indian>
@@ -54,4 +54,4 @@
         </ng-template>
     </p-table>
 </div>
-<p-contextMenu [model]="contextMenuItems" [global]="true" />
+<p-contextmenu [model]="contextMenuItems" [global]="true" />

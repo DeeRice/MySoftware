@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Indian } from '../model/indian';
 import { saveAs } from 'file-saver';
 import ExcelJS from 'exceljs';
-import { AddIndianTable } from 'src/model/add-indian-table';
+import { AddIndianTable } from '../model/add-indian-table';
 
 
 interface ColumnDef {
