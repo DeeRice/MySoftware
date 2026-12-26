@@ -29,7 +29,7 @@ namespace DawesRollViewerAPI.Context
             modelBuilder.Entity<Cherokee>(b =>
             {
                 b.HasKey(e => new { e.ID, e.Page, e.Tribe, e.LastName, 
-                    e.FirstName });
+                     });
                 b.Property(e => e.ID).UseIdentityColumn();
                 b.Property(e => e.ID).ValueGeneratedOnAdd().
                 Metadata.SetBeforeSaveBehavior(PropertySaveBehavior.Save);
@@ -37,7 +37,7 @@ namespace DawesRollViewerAPI.Context
             modelBuilder.Entity<Choctaw>(b =>
             {
                 b.HasKey(e => new {e.ID, e.Page, e.Tribe,e.LastName,
-                    e.FirstName
+                    
                 });
                 b.Property(e => e.ID).UseIdentityColumn();
                 b.Property(e => e.ID).ValueGeneratedOnAdd().
@@ -48,7 +48,7 @@ namespace DawesRollViewerAPI.Context
             modelBuilder.Entity<Chickasaw>(b =>
             {
                 b.HasKey(e => new {e.ID,e.Page,e.Tribe,e.LastName,
-                    e.FirstName
+                   
                 });
                 b.Property(e => e.ID).UseIdentityColumn();
                 b.Property(e => e.ID).ValueGeneratedOnAdd().
@@ -57,7 +57,7 @@ namespace DawesRollViewerAPI.Context
             modelBuilder.Entity<Creek>(b =>
             {
                 b.HasKey(e => new {e.ID, e.Page, e.Tribe, e.LastName,
-                    e.FirstName
+                  
                 });
                 b.Property(e => e.ID).UseIdentityColumn();
                 b.Property(e => e.ID).ValueGeneratedOnAdd().
@@ -66,7 +66,7 @@ namespace DawesRollViewerAPI.Context
             modelBuilder.Entity<Seminole>(b =>
             {
                 b.HasKey(e => new {e.ID, e.Page, e.Tribe, e.LastName,
-                    e.FirstName
+                   
                 });
                 b.Property(e => e.ID).UseIdentityColumn();
                 b.Property(e => e.ID).ValueGeneratedOnAdd().

@@ -4,6 +4,7 @@ namespace DawesRollViewerAPI.Interface
 {
     public interface IDawesRollViewerController
     {
+        Task<JsonResult> GetIndianByID(int? IndianID);
         Task<JsonResult> GetCherokeeIndianByID(int? IndianID);
         Task<JsonResult> GetChoctawIndianByID(int? IndianID);
         Task<JsonResult> GetChickasawIndianByID(int? IndianID);

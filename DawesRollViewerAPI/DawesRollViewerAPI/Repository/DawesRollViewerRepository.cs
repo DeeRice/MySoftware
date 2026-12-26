@@ -18,6 +18,90 @@ namespace DawesRollViewerAPI.Repository
             this._appDbContext = appDbContext;
         }
 
+        public async Task<Indian> GetIndianByID(int? IndianID)
+        {
+            try
+            {
+                var creek = _appDbContext.Creek.Select(x => new Indian
+                {
+                    ID = x.ID,
+                    Tribe = x.Tribe,
+                    LastName = x.LastName,
+                    FirstName = x.FirstName,
+                    MiddleName = x.MiddleName,
+                    Age = x.Age,
+                    Year = x.Year,
+                    Source = x.Source
+                });
+                var cherokee = _appDbContext.Cherokee.Select(x => new Indian
+                {
+                    ID = x.ID,
+                    Tribe = x.Tribe,
+                    LastName = x.LastName,
+                    FirstName = x.FirstName,
+                    MiddleName = x.MiddleName,
+                    Age = x.Age,
+                    Year = x.Year,
+                    Source = x.Source
+                });
+                var choctaw = _appDbContext.Choctaw.Select(x => new Indian
+                {
+                    ID = x.ID,
+                    Tribe = x.Tribe,
+                    LastName = x.LastName,
+                    FirstName = x.FirstName,
+                    MiddleName = x.MiddleName,
+                    Age = x.Age,
+                    Year = x.Year,
+                    Source = x.Source
+                });
+                var chickasaw = _appDbContext.Chickasaw.Select(x => new Indian
+                {
+                    ID = x.ID,
+                    Tribe = x.Tribe,
+                    LastName = x.LastName,
+                    FirstName = x.FirstName,
+                    MiddleName = x.MiddleName,
+                    Age = x.Age,
+                    Year = x.Year,
+                    Source = x.Source
+                });
+                var seminole = _appDbContext.Seminole.Select(x => new Indian
+                {
+                    ID = x.ID,
+                    Tribe = x.Tribe,
+                    LastName = x.LastName,
+                    FirstName = x.FirstName,
+                    MiddleName = x.MiddleName,
+                    Age = x.Age,
+                    Year = x.Year,
+                    Source = x.Source
+                });
+                var catawba = _appDbContext.Catawba.Select(x => new Indian
+                {
+                    ID = x.ID,
+                    Tribe = x.Tribe,
+                    LastName = x.LastName,
+                    FirstName = x.FirstName,
+                    MiddleName = x.MiddleName,
+                    Age = x.Age,
+                    Year = x.Year,
+                    Source = x.Source
+                });
+                return await creek
+                    ?.Concat(cherokee)
+                    ?.Concat(choctaw)
+                    ?.Concat(chickasaw)
+                    ?.Concat(seminole)
+                    ?.Concat(catawba).Where(x => x.ID == IndianID)
+                    ?.FirstOrDefaultAsync();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public async Task<Cherokee> GetCherokeeIndianByID(int? IndianID)
         {
             try

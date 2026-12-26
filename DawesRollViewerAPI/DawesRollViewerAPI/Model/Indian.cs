@@ -1,5 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using static DawesRollViewerAPI.Enum.DRVEnum;
 
 namespace DawesRollViewerAPI.Model
@@ -59,6 +60,18 @@ namespace DawesRollViewerAPI.Model
         public string? TribeRelationship { get; set; }
     }
 
+    public class CatawbaRollIndian : Indian
+    {
+        public string? BirthYear { get; set; }
+        public string? BirthState { get; set; }
+        public string? FatherName { get; set; }
+        public string? MotherName { get; set; }
+        public string? CensusYear { get; set; }
+        public string? CensusLocation { get; set; }
+        public string? CensusLink { get; set; }
+        public string? CatawbaRollsLink { get; set; }
+    }
+
     public class Cherokee : DawesRollIndian
     {
         public Cherokee() { }
@@ -80,7 +93,7 @@ namespace DawesRollViewerAPI.Model
         public Seminole() { }
     }
 
-    public class Catawba : Indian
+    public class Catawba : CatawbaRollIndian
     {
         public Catawba() { }
     }

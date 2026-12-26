@@ -69,4 +69,25 @@ namespace DawesRollViewerAPI.ViewModel
         public string? TribeRelationship { get; set; }
 
     }
+
+    public class CatawbaRollIndianViewModel : IndianViewModel
+    {
+        [BindProperty(BinderType = typeof(Nullable), Name = "BirthYear", SupportsGet = true)]
+        public string? BirthYear { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "BirthState", SupportsGet = true)]
+        public string? BirthState { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "FatherName", SupportsGet = true)]
+        public string? FatherName { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "MotherName", SupportsGet = true)]
+        public string? MotherName { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "CensusYear", SupportsGet = true)]
+        public string? CensusYear { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "CensusLocation", SupportsGet = true)]
+        public string? CensusLocation { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "CensusLink", SupportsGet = true)]
+        public string? CensusLink { get; set; }
+
+        [BindProperty(BinderType = typeof(Nullable), Name = "CatawbaRollsLink", SupportsGet = true)]
+        public string? CatawbaRollsLink { get; set; }
+    }
 }

@@ -5,9 +5,11 @@ namespace DawesRollViewerAPI.Interface
 {
     public interface IMapping
     {
-        IndianViewModel MapEntityToViewModel(Indian indian);
-        DawesRollIndianViewModel MapDawesRollEntityToDawesRollViewModel(DawesRollIndian indian);
-        Indian MapViewModelToEntity(IndianViewModel indianViewModel);
-        DawesRollIndian MapDawesRollViewModelToDawesRollEntity(DawesRollIndianViewModel indianViewModel);
+        public DawesRollIndianViewModel MapDawesRollEntityToDawesRollViewModel(DawesRollIndian indian);
+        public DawesRollIndian MapDawesRollViewModelToDawesRollEntity(DawesRollIndianViewModel indianViewModel);
+        public CatawbaRollIndianViewModel MapCatawbaRollEntityToCatawbaRollViewModel(CatawbaRollIndian indian);
+        public CatawbaRollIndian MapCatawbaRollViewModelToCatawbaRollEntity(CatawbaRollIndianViewModel indianViewModel);
+        public IndianViewModel MapEntityToViewModel(Indian indian);
+        public Indian MapViewModelToEntity(IndianViewModel indianViewModel);
     }
 }

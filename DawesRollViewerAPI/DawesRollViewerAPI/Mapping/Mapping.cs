@@ -10,8 +10,8 @@ namespace DawesRollViewerAPI.Mapping
         {
             IndianViewModel indianViewModel = new IndianViewModel();
             indianViewModel.ID = indian.ID;
-            indianViewModel.Page = indian.Page;
             indianViewModel.Tribe = indian.Tribe;
+            indianViewModel.Page = indian.Page;
             indianViewModel.LastName = indian.LastName;
             indianViewModel.FirstName = indian.FirstName;
             indianViewModel.MiddleName = indian.MiddleName;
@@ -27,8 +27,8 @@ namespace DawesRollViewerAPI.Mapping
         {
             Indian indian = new Indian();
             indian.ID = indianViewModel.ID;
-            indian.Page = indianViewModel.Page;
             indian.Tribe = indianViewModel.Tribe;
+            indian.Page = indianViewModel.Page;
             indian.LastName = indianViewModel.LastName;
             indian.FirstName = indianViewModel.FirstName;
             indian.MiddleName = indianViewModel.MiddleName;
@@ -39,30 +39,101 @@ namespace DawesRollViewerAPI.Mapping
             indian.Source = indianViewModel.Source;
             return indian;
         }
-
         public DawesRollIndianViewModel MapDawesRollEntityToDawesRollViewModel(DawesRollIndian indian)
         {
-            DawesRollIndianViewModel indianViewModel = (DawesRollIndianViewModel)MapEntityToViewModel((Indian)indian);
+            DawesRollIndianViewModel indianViewModel = new DawesRollIndianViewModel();
+            indianViewModel.ID = indian.ID;
+            indianViewModel.Tribe = indian.Tribe;
+            indianViewModel.Page = indian.Page;
+            indianViewModel.LastName = indian.LastName;
+            indianViewModel.FirstName = indian.FirstName;
+            indianViewModel.MiddleName = indian.MiddleName;
+            indianViewModel.Suffix = indian.Suffix;
+            indianViewModel.Age = indian.Age;
+            indianViewModel.Year = indian.Year;
+            indianViewModel.Sex = indian.Sex;
             indianViewModel.Blood = indian.Blood;
             indianViewModel.Relationship = indian.Relationship;
             indianViewModel.RollNum = indian.RollNum;
             indianViewModel.Source = indian.Source;
-            indianViewModel.CardLink = indian.CardLink;
+            indianViewModel.Decision = indian.Decision;
             indianViewModel.DocketLink = indian.DocketLink;
+            indianViewModel.CardLink = indian.CardLink;
             indianViewModel.TribeRelationship = indian.TribeRelationship;
             return indianViewModel;
         }
 
         public DawesRollIndian MapDawesRollViewModelToDawesRollEntity(DawesRollIndianViewModel indianViewModel)
         {
-            DawesRollIndian indian = (DawesRollIndian)MapViewModelToEntity((IndianViewModel)indianViewModel);
+            DawesRollIndian indian = new DawesRollIndian();
+            indian.ID = indianViewModel.ID;
+            indian.Tribe = indianViewModel.Tribe;
+            indian.Page = indianViewModel.Page;
+            indian.LastName = indianViewModel.LastName;
+            indian.FirstName = indianViewModel.FirstName;
+            indian.MiddleName = indianViewModel.MiddleName;
+            indian.Suffix = indianViewModel.Suffix;
+            indian.Age = indianViewModel.Age;
+            indian.Year = indianViewModel.Year;
+            indian.Sex = indianViewModel.Sex;
             indian.Blood = indianViewModel.Blood;
             indian.Relationship = indianViewModel.Relationship;
             indian.RollNum = indianViewModel.RollNum;
             indian.Source = indianViewModel.Source;
+            indian.Decision = indianViewModel.Decision;
             indian.DocketLink = indianViewModel.DocketLink;
             indian.CardLink = indianViewModel.CardLink;
             indian.TribeRelationship = indianViewModel.TribeRelationship;
+            return indian;
+        }
+
+        public CatawbaRollIndianViewModel MapCatawbaRollEntityToCatawbaRollViewModel(CatawbaRollIndian indian)
+        {
+            CatawbaRollIndianViewModel indianViewModel = new CatawbaRollIndianViewModel();
+            indianViewModel.ID = indian.ID;
+            indianViewModel.Tribe = indian.Tribe;
+            indianViewModel.Page = indian.Page;
+            indianViewModel.LastName = indian.LastName;
+            indianViewModel.FirstName = indian.FirstName;
+            indianViewModel.MiddleName = indian.MiddleName;
+            indianViewModel.Suffix = indian.Suffix;
+            indianViewModel.Age = indian.Age;
+            indianViewModel.Year = indian.Year;
+            indianViewModel.Sex = indian.Sex;
+            indianViewModel.BirthYear = indian.BirthYear;
+            indianViewModel.BirthState = indian.BirthState;
+            indianViewModel.FatherName = indian.FatherName;
+            indianViewModel.MotherName = indian.MotherName;
+            indianViewModel.CensusYear = indian.CensusYear;
+            indianViewModel.CensusLocation = indian.CensusLocation;
+            indianViewModel.Source = indian.Source;
+            indianViewModel.CensusLink = indian.CensusLink;
+            indianViewModel.CatawbaRollsLink = indian.CatawbaRollsLink;
+            return indianViewModel;
+        }
+
+        public CatawbaRollIndian MapCatawbaRollViewModelToCatawbaRollEntity(CatawbaRollIndianViewModel indianViewModel)
+        {
+            CatawbaRollIndian indian = new CatawbaRollIndian();
+            indian.ID = indianViewModel.ID;
+            indian.Tribe = indianViewModel.Tribe;
+            indian.Page = indianViewModel.Page;
+            indian.LastName = indianViewModel.LastName;
+            indian.FirstName = indianViewModel.FirstName;
+            indian.MiddleName = indianViewModel.MiddleName;
+            indian.Suffix = indianViewModel.Suffix;
+            indian.Age = indianViewModel.Age;
+            indian.Year = indianViewModel.Year;
+            indian.Sex = indianViewModel.Sex;
+            indian.BirthYear = indianViewModel.BirthYear;
+            indian.BirthState = indianViewModel.BirthState;
+            indian.FatherName = indianViewModel.FatherName;
+            indian.MotherName = indianViewModel.MotherName;
+            indian.CensusYear = indianViewModel.CensusYear;
+            indian.CensusLocation = indianViewModel.CensusLocation;
+            indian.Source = indianViewModel.Source;
+            indian.CensusLink = indianViewModel.CensusLink;
+            indian.CatawbaRollsLink = indianViewModel.CatawbaRollsLink;
             return indian;
         }
     }

@@ -5,6 +5,7 @@ namespace DawesRollViewerAPI.Interface
 {
     public interface IDawesRollViewerRepository
     {
+        Task<Indian> GetIndianByID(int? IndianID);
         Task<Cherokee> GetCherokeeIndianByID(int? IndianID);
         Task<Choctaw> GetChoctawIndianByID(int? IndianID);
         Task<Chickasaw> GetChickasawIndianByID(int? IndianID);
