@@ -11,6 +11,8 @@ import { ButtonModule } from 'primeng/button';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgOptimizedImage } from '@angular/common';
 import { Observable, map, switchMap } from 'rxjs';
+import { DawesRollIndian } from '../../model/dawes-roll-indian';
+import { CatawbaIndian } from '../../model/catawba-indian';
 
 @Component({
   selector: 'app-indian-details',
@@ -29,7 +31,7 @@ import { Observable, map, switchMap } from 'rxjs';
 })
 export class IndianDetailsComponent {
 
-  public indian$!: Observable<Indian>;
+  public indian$!: Observable<DawesRollIndian>;
 
   constructor(
     private sanitizer: DomSanitizer,

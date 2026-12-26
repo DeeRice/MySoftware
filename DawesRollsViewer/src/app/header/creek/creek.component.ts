@@ -12,6 +12,7 @@ import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
 import { ExcelDataService } from "../../../service/excel-data.service";
 import { Observable, map } from 'rxjs';
+import { DawesRollIndian } from '../../../model/dawes-roll-indian';
 
 @Component({
     selector: 'app-creek',
@@ -24,8 +25,8 @@ import { Observable, map } from 'rxjs';
     styleUrls: ['./creek.component.scss']
 })
 export class CreekComponent {
-  public indian?: Indian;
-  public listofIndians$?: Observable<Indian[]>;
+  public indian?: DawesRollIndian;
+  public listofIndians$?: Observable<DawesRollIndian[]>;
   public _appService?: AppService;
   public _indianDataService?: IndianDataService;
   public _confirmationService?: ConfirmationService;
@@ -133,8 +134,8 @@ export class CreekComponent {
 
   this.listofIndians$ = this._indianDataService?.getAllCreekIndians()?.pipe(
     map((data: unknown) => {
-      if (Array.isArray(data)) return data as Indian[];
-      if (typeof data === 'string') return JSON.parse(data) as Indian[];
+      if (Array.isArray(data)) return data as DawesRollIndian[];
+      if (typeof data === 'string') return JSON.parse(data) as DawesRollIndian[];
       return [];
     })
   );

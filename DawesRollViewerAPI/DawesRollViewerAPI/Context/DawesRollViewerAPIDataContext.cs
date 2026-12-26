@@ -85,6 +85,19 @@ namespace DawesRollViewerAPI.Context
                 b.Property(e => e.ID).ValueGeneratedOnAdd().
                 Metadata.SetBeforeSaveBehavior(PropertySaveBehavior.Save);
             });
+            modelBuilder.Entity<Indian>(b =>
+            {
+                b.HasKey(e => new {
+                    e.ID,
+                    e.Page,
+                    e.Tribe,
+                    e.LastName,
+                    e.Source
+                });
+                b.Property(e => e.ID).UseIdentityColumn();
+                b.Property(e => e.ID).ValueGeneratedOnAdd().
+                Metadata.SetBeforeSaveBehavior(PropertySaveBehavior.Save);
+            });
         }
 
         public virtual DbSet<Cherokee> Cherokee { get; set; } = null!;

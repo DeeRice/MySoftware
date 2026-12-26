@@ -3,7 +3,7 @@ import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEven
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { Indian } from '../../../model/indian';
+import { DawesRollIndian } from '../../../model/dawes-roll-indian';
 import { AppService } from '../../../service/app.service';
 import { IndianDataService } from '../../../service/indian-data-service';
 import { RouterLink,Router, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -25,8 +25,8 @@ import { Observable, map } from 'rxjs';
     styleUrls: ['./choctaw.component.scss']
 })
 export class ChoctawComponent {
-  public indian?: Indian;
-  public listofIndians$?: Observable<Indian[]>;
+  public indian?: DawesRollIndian;
+  public listofIndians$?: Observable<DawesRollIndian[]>;
   public _appService?: AppService;
   public _indianDataService?: IndianDataService;
   public _confirmationService?: ConfirmationService;
@@ -130,9 +130,10 @@ export class ChoctawComponent {
   ];
 
   this.listofIndians$ = this._indianDataService?.getAllChoctawIndians()?.pipe(
-    map((data: unknown) => {
-      if (Array.isArray(data)) return data as Indian[];
-      if (typeof data === 'string') return JSON.parse(data) as Indian[];
+    map((data: DawesRollIndian[]) => {
+    
+      if (Array.isArray(data)) return data as DawesRollIndian[];
+      if (typeof data === 'string') return JSON.parse(data) as DawesRollIndian[];
       return [];
     })
   );

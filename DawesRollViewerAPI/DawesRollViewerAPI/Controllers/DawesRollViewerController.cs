@@ -19,200 +19,145 @@ namespace DawesRollViewerAPI.Controllers
 
         // GET: DawesRollViewer/GetIndianByID
         [HttpGet]
-        public async Task<JsonResult> GetIndianByID(int? IndianID)
+        public async Task<IActionResult> GetIndianByID(int? IndianID)
         {
-
-            var indianViewModel = _mapper.MapEntityToViewModel(await _IDawesRollViewerRepository.GetIndianByID(IndianID));
-            if (indianViewModel == null)
-            {
-
-                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
-            }
-
-            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+            var result = await _IDawesRollViewerRepository.GetIndianByID(IndianID);
+            var IndianViewModel = _mapper.MapEntityToViewModel(result);
+            return Ok(IndianViewModel);
         }
 
         // GET: DawesRollViewer/GetCherokeeIndianByID
         [HttpGet]
-        public async Task<JsonResult> GetCherokeeIndianByID(int? IndianID)
+        public async Task<IActionResult> GetCherokeeIndianByID(int? IndianID)
         {
-
-            var indianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(await _IDawesRollViewerRepository.GetCherokeeIndianByID(IndianID));
-            if (indianViewModel == null)
-            {
-
-                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
-            }
-
-            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+            var result = await _IDawesRollViewerRepository.GetCherokeeIndianByID(IndianID);
+            var CherokeeIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
+            return Ok(CherokeeIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetChoctawIndianByID
         [HttpGet]
-        public async Task<JsonResult> GetChoctawIndianByID(int? IndianID)
+        public async Task<IActionResult> GetChoctawIndianByID(int? IndianID)
         {
-
-            var indianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(await _IDawesRollViewerRepository.GetChoctawIndianByID(IndianID));
-            if (indianViewModel == null)
-            {
-
-                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
-            }
-
-            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+            var result = await _IDawesRollViewerRepository.GetChoctawIndianByID(IndianID);
+            var ChoctawIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
+            return Ok(ChoctawIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetChickasawIndianByID
         [HttpGet]
-        public async Task<JsonResult> GetChickasawIndianByID(int? IndianID)
+        public async Task<IActionResult> GetChickasawIndianByID(int? IndianID)
         {
-
-            var indianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(await _IDawesRollViewerRepository.GetChickasawIndianByID(IndianID));
-            if (indianViewModel == null)
-            {
-
-                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
-            }
-
-            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+            var result = await _IDawesRollViewerRepository.GetChickasawIndianByID(IndianID);
+            var ChickasawIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
+            return Ok(ChickasawIndianViewModel);
         }
 
 
         // GET: DawesRollViewer/GetCreekIndianByID
         [HttpGet]
-        public async Task<JsonResult> GetCreekIndianByID(int? IndianID)
+        public async Task<IActionResult> GetCreekIndianByID(int? IndianID)
         {
-
-            var indianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(await _IDawesRollViewerRepository.GetCreekIndianByID(IndianID));
-            if (indianViewModel == null)
-            {
-
-                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
-            }
-
-            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+            var result = await _IDawesRollViewerRepository.GetCreekIndianByID(IndianID);
+            var CreekIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
+            return Ok(CreekIndianViewModel);
         }
 
 
         // GET: DawesRollViewer/GetSeminoleIndianByID
         [HttpGet]
-        public async Task<JsonResult> GetSeminoleIndianByID(int? IndianID)
+        public async Task<IActionResult> GetSeminoleIndianByID(int? IndianID)
         {
-
-            var indianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(await _IDawesRollViewerRepository.GetSeminoleIndianByID(IndianID));
-            if (indianViewModel == null)
-            {
-
-                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
-            }
-
-            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+            var result = await _IDawesRollViewerRepository.GetSeminoleIndianByID(IndianID);
+            var SeminoleIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
+            return Ok(SeminoleIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetCatawbaIndianByID
         [HttpGet]
-        public async Task<JsonResult> GetCatawbaIndianByID(int? IndianID)
+        public async Task<IActionResult> GetCatawbaIndianByID(int? IndianID)
         {
-
-            var indianViewModel = _mapper.MapCatawbaRollEntityToCatawbaRollViewModel(await _IDawesRollViewerRepository.GetCatawbaIndianByID(IndianID));
-            if (indianViewModel == null)
-            {
-
-                return new JsonResult(new Exception("Could Not Find Job With Specified ID").Message);
-            }
-
-            return new JsonResult(JsonConvert.SerializeObject(indianViewModel));
+            var result = await _IDawesRollViewerRepository.GetCatawbaIndianByID(IndianID);
+            var CatawbaIndianViewModel = _mapper.MapCatawbaRollEntityToCatawbaRollViewModel(result);
+            return Ok(CatawbaIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetAllCherokeeIndians
         [HttpGet]
-        public async Task<JsonResult> GetAllCherokeeIndians()
+        public async Task<IActionResult> GetAllCherokeeIndians()
         {
-            var listOfAllCherokeeIndians = new List<DawesRollIndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllCherokeeIndians();
-            result.ForEach(x =>
-            {
-                listOfAllCherokeeIndians.Add(_mapper.MapDawesRollEntityToDawesRollViewModel(x));
-            });
-            return new JsonResult(JsonConvert.SerializeObject(listOfAllCherokeeIndians));
+            var listOfAllCherokeeIndians = result
+                .Select(x => _mapper.MapDawesRollEntityToDawesRollViewModel(x))
+                .ToList();
+            return Ok(listOfAllCherokeeIndians);
         }
 
         // GET: DawesRollViewer/GetAllChickasawIndians
         [HttpGet]
-        public async Task<JsonResult> GetAllChickasawIndians()
+        public async Task<IActionResult> GetAllChickasawIndians()
         {
-            var listOfAllChickasawIndians = new List<DawesRollIndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllChickasawIndians();
-            result.ForEach(x =>
-            {
-                listOfAllChickasawIndians.Add(_mapper.MapDawesRollEntityToDawesRollViewModel(x));
-            });
-            return new JsonResult(JsonConvert.SerializeObject(listOfAllChickasawIndians));
+            var listOfAllChickasawIndians = result
+                .Select(x => _mapper.MapDawesRollEntityToDawesRollViewModel(x))
+                .ToList();
+            return Ok(listOfAllChickasawIndians);
         }
 
         // GET: DawesRollViewer/GetAllChoctawIndians
         [HttpGet]
-        public async Task<JsonResult> GetAllChoctawIndians()
+        public async Task<IActionResult> GetAllChoctawIndians()
         {
-            var listOfAllChoctawIndians = new List<DawesRollIndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllChoctawIndians();
-            result.ForEach(x =>
-            {
-                listOfAllChoctawIndians.Add(_mapper.MapDawesRollEntityToDawesRollViewModel(x));
-            });
-            return new JsonResult(JsonConvert.SerializeObject(listOfAllChoctawIndians));
+            var listOfAllChoctawIndians = result
+                .Select(x => _mapper.MapDawesRollEntityToDawesRollViewModel(x))
+                .ToList();
+            return Ok(listOfAllChoctawIndians);
         }
 
         // GET: DawesRollViewer/GetAllCreekIndians
         [HttpGet]
-        public async Task<JsonResult> GetAllCreekIndians()
+        public async Task<IActionResult> GetAllCreekIndians()
         {
-            var listOfAllCreekIndians = new List<DawesRollIndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllCreekIndians();
-            result.ForEach(x =>
-            {
-                listOfAllCreekIndians.Add(_mapper.MapDawesRollEntityToDawesRollViewModel(x));
-            });
-            return new JsonResult(JsonConvert.SerializeObject(listOfAllCreekIndians));
+            var listOfAllCreekIndians = result
+                .Select(x => _mapper.MapDawesRollEntityToDawesRollViewModel(x))
+                .ToList();
+            return Ok(listOfAllCreekIndians);
         }
 
         // GET: DawesRollViewer/GetAllIndians
         [HttpGet]
-        public async Task<JsonResult> GetAllIndians()
+        public async Task<IActionResult> GetAllIndians()
         {
-            var listOfAllIndians = new List<IndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllIndians();
-            result.ForEach(x =>
-            {
-                listOfAllIndians.Add(_mapper.MapEntityToViewModel(x));
-            });
-            return new JsonResult(JsonConvert.SerializeObject(listOfAllIndians));
+            var listOfAllIndians = result
+                .Select(x => _mapper.MapEntityToViewModel(x))
+                .ToList();
+            return Ok(listOfAllIndians);
         }
 
         // GET: DawesRollViewer/GetAllSeminoleIndians
         [HttpGet]
-        public async Task<JsonResult> GetAllSeminoleIndians()
+        public async Task<IActionResult> GetAllSeminoleIndians()
         {
-            var listOfAllSeminoleIndians = new List<DawesRollIndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllSeminoleIndians();
-            result.ForEach(x =>
-            {
-                listOfAllSeminoleIndians.Add(_mapper.MapDawesRollEntityToDawesRollViewModel(x));
-            });
-            return new JsonResult(JsonConvert.SerializeObject(listOfAllSeminoleIndians));
+            var listOfAllSeminoleIndians = result
+                .Select(x => _mapper.MapDawesRollEntityToDawesRollViewModel(x))
+                .ToList();
+            return Ok(listOfAllSeminoleIndians);
         }
 
         // GET: DawesRollViewer/GetAllCatawbaIndians
         [HttpGet]
-        public async Task<JsonResult> GetAllCatawbaIndians()
+        public async Task<IActionResult> GetAllCatawbaIndians()
         {
-            var listOfAllCatawbaIndians = new List<CatawbaRollIndianViewModel>();
             var result = await _IDawesRollViewerRepository.GetAllCatawbaIndians();
-            result.ForEach(x =>
-            {
-                listOfAllCatawbaIndians.Add(_mapper.MapCatawbaRollEntityToCatawbaRollViewModel(x));
-            });
-            return new JsonResult(JsonConvert.SerializeObject(listOfAllCatawbaIndians));
+            var listOfAllCatawbaIndians = result
+                .Select(x => _mapper.MapCatawbaRollEntityToCatawbaRollViewModel(x))
+                .ToList();
+            return Ok(listOfAllCatawbaIndians);
         }
     }
 }
+

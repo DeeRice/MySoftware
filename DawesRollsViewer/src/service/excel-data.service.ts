@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
+import { DawesRollIndian } from '../model/dawes-roll-indian';
 import { Indian } from '../model/indian';
+import { CatawbaIndian } from '../model/catawba-indian';
 import { saveAs } from 'file-saver';
 import ExcelJS from 'exceljs';
 import { AddIndianTable } from '../model/add-indian-table';
@@ -15,6 +17,9 @@ interface ColumnDef {
 })
 export class ExcelDataService {
 public listofIndians: Indian[] = [];
+public listofDawesRollIndians: DawesRollIndian[] = [];
+public listofCatawbaIndians: CatawbaIndian[] = [];
+
 public addIndianTitles?: AddIndianTable[] = [
     { titleName: "ID", formName: "ID" },
     { titleName: "Tribe", formName: "Tribe" },
@@ -31,15 +36,23 @@ public addIndianTitles?: AddIndianTable[] = [
     { titleName: "Roll Num", formName: "RollNum" },
     { titleName: "Source", formName: "Source" }];
   constructor() { }
-  initialize(listofIndians: Indian[]) {
+  initializeWithIndian(listofIndians: Indian[]) {
     this.listofIndians = listofIndians;
+  }
+
+  initializeWithDawesRollIndian(listofDawesRollIndians: DawesRollIndian[]) {
+    this.listofDawesRollIndians = listofDawesRollIndians;
+  }
+
+  initializeWithCatawbaRollIndian(listofCatawbaIndians: CatawbaIndian[]) {
+    this.listofCatawbaIndians = listofCatawbaIndians;
   }
 
   async exportGridToExcel(): Promise<void> {
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet(this.listofIndians[0].LastName);
 
-    const dataToExport = this.listofIndians;
+    const dataToExport = this.listofIndians || this.listofCatawbaIndians || this.listofDawesRollIndians;
 
     worksheet.columns = this.addIndianTitles!.map(col => ({
       header: col.titleName,

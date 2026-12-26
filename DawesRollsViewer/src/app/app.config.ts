@@ -12,7 +12,8 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(), providePrimeNG({
       theme: {
           preset: Aura
-      }
+      },
+      license: 'eyJpZCI6IjE3OTVmZWExLWNmYjEtNGI1NC05OTRkLWNiMDkzM2RkN2MxYSIsInByb2R1Y3QiOiJwcmltZXVpIiwidGllciI6ImNvbW11bml0eSIsInR5cGUiOiJkZXYiLCJpYXQiOjE3OTgzMDMyOTQsImV4cCI6MTgyOTgzOTI5NH0.C7M2KYLzWSoW4GKlIrx0lPXK-wuCB_0AAbQjaKgG0ghu-vAGt7J6Y48fOMrPNF9sZ7BnXu9BRPETcG9PZEgdDQ'
   })
   ]
 };

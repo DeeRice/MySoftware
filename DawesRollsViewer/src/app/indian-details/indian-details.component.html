@@ -46,7 +46,7 @@
       <tr>
         <td><b>Link</b></td>
         <td>
-          <a [href]="person.Link">Roll Number: {{ person.RollNum }}</a>
+          <a [href]="person.DocketLink">Roll Number: {{ person.RollNum }}</a>
         </td>
       </tr>
     </tfoot>
@@ -56,7 +56,7 @@
     <section><b>Card</b></section>
     <section>
       <img
-        [src]="'assets/' + person.Tribe + '/Images/' + person.TribeRelationship + '/Page' + person.Page + '/' + person.ImageName"
+        [src]="person.CardLink"
       />
     </section>
   </div>
