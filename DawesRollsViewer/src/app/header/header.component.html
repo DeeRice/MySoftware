@@ -3,14 +3,13 @@
 
   <span class="p-input-icon-left span">
     <i class="pi pi-search"></i>
-    <input
-      pInputText
-      type="text"
-      [(ngModel)]="searchInput"
-      name="searchInput"
-      (input)="filterGlobal(searchInput, 'contains', activeIndex)"
-      placeholder="Grid Search Filter"
-    />
+<input
+  pInputText
+  type="text"
+  [(ngModel)]="searchInput"
+  (input)="filterGlobal(searchInput, 'contains', activeIndex)"
+  placeholder="Grid Search Filter"
+/>
   </span>
 
   <p-tabs [value]="activeIndex" [hidden]="isHidden">

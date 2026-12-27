@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { CommonModule } from '@angular/common';
@@ -9,6 +9,16 @@ import { AppService } from '../../service/app.service';
 import { FormsModule } from '@angular/forms';
 import { TabsModule } from 'primeng/tabs';
 import { TableModule } from 'primeng/table';
+import { filter, Subscription } from 'rxjs';
+
+const ROUTE_TO_TAB_INDEX: Record<string, number> = {
+  all: 0,
+  choctaw: 1,
+  chickasaw: 2,
+  cherokee: 3,
+  creek: 4,
+  seminole: 5,
+};
 
 @Component({
   selector: 'app-header',
@@ -30,10 +40,11 @@ import { TableModule } from 'primeng/table';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit, OnDestroy {
   public activeIndex = 0;
   isHidden = false;
   public searchInput = '';
+  private routerSub?: Subscription;
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -45,37 +56,60 @@ export class HeaderComponent {
   ) {}
 
   ngOnInit() {
-    this.appService.activeIndex.subscribe((x) => {
-      this.activeIndex = x;
-    });
+    this.syncTabWithUrl(this.router.url);
+
+    this.routerSub = this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => {
+        this.syncTabWithUrl(event.urlAfterRedirects);
+      });
+  }
+
+  ngOnDestroy() {
+    this.routerSub?.unsubscribe();
   }
 
   navigate(route: string, index: number) {
     this.activeIndex = index;
+    this.appService.activeIndex.next(index);
     this.router.navigate(['./', route], {
       relativeTo: this.activatedRoute
     });
   }
 
-  public filterGlobal(searchInput: string, filter: string, tabIndex: number) {
+  private syncTabWithUrl(url: string) {
+    const cleanPath = url.split('?')[0].split('#')[0].toLowerCase();
+    const matchedKey = Object.keys(ROUTE_TO_TAB_INDEX).find((key) =>
+      cleanPath.endsWith(`/${key}`) || cleanPath === key
+    );
+
+    if (matchedKey !== undefined) {
+      const index = ROUTE_TO_TAB_INDEX[matchedKey];
+      this.activeIndex = index;
+      this.appService.activeIndex.next(index);
+      this.cd.markForCheck();
+    }
+  }
+
+  public filterGlobal(searchInput: string, filterText: string, tabIndex: number) {
     switch (tabIndex) {
       case 0:
-        this.appService.getFilterInputFromAllSearch(searchInput, filter);
+        this.appService.getFilterInputFromAllSearch(searchInput, filterText);
         break;
       case 1:
-        this.appService.getFilterInputFromChoctawSearch(searchInput, filter);
+        this.appService.getFilterInputFromChoctawSearch(searchInput, filterText);
         break;
       case 2:
-        this.appService.getFilterInputFromChickasawSearch(searchInput, filter);
+        this.appService.getFilterInputFromChickasawSearch(searchInput, filterText);
         break;
       case 3:
-        this.appService.getFilterInputFromCherokeeSearch(searchInput, filter);
+        this.appService.getFilterInputFromCherokeeSearch(searchInput, filterText);
         break;
       case 4:
-        this.appService.getFilterInputFromCreekSearch(searchInput, filter);
+        this.appService.getFilterInputFromCreekSearch(searchInput, filterText);
         break;
       case 5:
-        this.appService.getFilterInputFromSeminoleSearch(searchInput, filter);
+        this.appService.getFilterInputFromSeminoleSearch(searchInput, filterText);
         break;
       default:
         break;

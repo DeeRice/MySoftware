@@ -1,4 +1,5 @@
-import { Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, DestroyRef, inject, OnInit,
+         Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEvent } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
@@ -12,6 +13,8 @@ import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
 import { ExcelDataService } from "../../../service/excel-data.service";
 import { Observable, map } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { distinctUntilChanged, filter } from 'rxjs';
 
 @Component({
     selector: 'app-chickasaw',
@@ -23,7 +26,7 @@ import { Observable, map } from 'rxjs';
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./chickasaw.component.scss']
 })
-export class ChickasawComponent {
+export class ChickasawComponent implements OnInit, AfterViewInit {
   public indian?: DawesRollIndian;
   public listofIndians$?: Observable<DawesRollIndian[]>;
   public _appService?: AppService;
@@ -37,6 +40,8 @@ export class ChickasawComponent {
   public _routerLink: any;
   public textInput:string ="";
   public filterInput:string ="";
+  private destroyRef = inject(DestroyRef);
+  private pendingFilter?: { input: string; selector: string };
   first = 0;
   rows = 5;
   public isStricken:Boolean = true;
@@ -44,7 +49,18 @@ export class ChickasawComponent {
   options?: ExportCSVOptions = {
     allValues: true
   };
-  @ViewChild('chickasaw') chickasawTable!: Table;
+ private _chickasawTable?: Table;
+  @ViewChild('chickasaw')
+  set chickasawTable(table: Table | undefined) {
+    this._chickasawTable = table;
+    if (table && this.pendingFilter) {
+      this.applyGlobalFilter(this.pendingFilter.input, this.pendingFilter.selector);
+      this.pendingFilter = undefined;
+    }
+  }
+  get chickasawTable(): Table | undefined {
+    return this._chickasawTable;
+  }
   constructor(private router: Router, 
     appService?: AppService, indianDataService?: IndianDataService, messageService?: MessageService,
     confirmationService?: ConfirmationService, excelDataService?:ExcelDataService
@@ -58,6 +74,34 @@ export class ChickasawComponent {
     this._excelDataService = excelDataService;
   }
  
+   ngAfterViewInit(): void {
+      this._appService?.chickasawInputBehaviorSubject
+        .pipe(
+          filter((x): x is object[] => Array.isArray(x) && x.length >= 2),
+          distinctUntilChanged((prev, curr) => prev[0] === curr[0] && prev[1] === curr[1]),
+          takeUntilDestroyed(this.destroyRef)
+        )
+        .subscribe((x) => {
+          const input = (x[0] as unknown as string) ?? '';
+          const selector = (x[1] as unknown as string) ?? 'contains';
+          this.applyGlobalFilter(input, selector);
+        });
+    }
+  
+    private applyGlobalFilter(input: string, selector: string): void {
+      if (!this.chickasawTable) {
+        this.pendingFilter = { input, selector };
+        return;
+      }
+  
+      if (input.trim().length === 0) {
+        this.chickasawTable.clear();
+      } else {
+        this.chickasawTable.filterGlobal(input, selector);
+      }
+    }
+
+
   getRowClass(lastName: string) {
     if (lastName === 'Stricken from roll') {
       return 'redtext';
@@ -124,37 +168,22 @@ export class ChickasawComponent {
        label: 'CopyToExcel',
        icon: 'pi pi-copy',
        command: () => {
-         this.chickasawTable.exportCSV(this.options);
+         this.chickasawTable?.exportCSV(this.options);
        }
      }
    ];
  
-   this.listofIndians$ = this._indianDataService?.getAllChickasawIndians()?.pipe(
-     map((data: unknown) => {
-       if (Array.isArray(data)) return data as DawesRollIndian[];
-       if (typeof data === 'string') return JSON.parse(data) as DawesRollIndian[];
-       return [];
-     })
-   );
+    this.listofIndians$ = this._indianDataService?.getAllChickasawIndians()?.pipe(
+    map((data: DawesRollIndian[]) => {
+    
+      if (Array.isArray(data)) return data as DawesRollIndian[];
+      if (typeof data === 'string') return JSON.parse(data) as DawesRollIndian[];
+      return [];
+    })
+  );
  };
  
  
- ngAfterViewInit(): void {
-   this._appService?.chickasawInputBehaviorSubject.subscribe((x: Array<object>) => {
-     const input = x[0] as unknown as string;
-     const selector = x[1] as unknown as string;
- 
-     if (!input) return;
- 
-     if (input.trim().length === 0) {
-       this.chickasawTable?.clear();
-     } else {
-       this.chickasawTable?.filterGlobal(input, selector);
-     }
-   });
- }
- 
-
   onMyPage(event: TablePageEvent) {
     this.first = event.first;
     this.rows = event.rows;

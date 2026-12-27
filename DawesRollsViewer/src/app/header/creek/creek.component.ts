@@ -1,4 +1,5 @@
-import { Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, DestroyRef, inject, OnInit,
+         Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEvent } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
@@ -13,6 +14,8 @@ import { MenuItem } from 'primeng/api';
 import { ExcelDataService } from "../../../service/excel-data.service";
 import { Observable, map } from 'rxjs';
 import { DawesRollIndian } from '../../../model/dawes-roll-indian';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { distinctUntilChanged, filter } from 'rxjs';
 
 @Component({
     selector: 'app-creek',
@@ -24,7 +27,7 @@ import { DawesRollIndian } from '../../../model/dawes-roll-indian';
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./creek.component.scss']
 })
-export class CreekComponent {
+export class CreekComponent implements OnInit, AfterViewInit {
   public indian?: DawesRollIndian;
   public listofIndians$?: Observable<DawesRollIndian[]>;
   public _appService?: AppService;
@@ -38,6 +41,8 @@ export class CreekComponent {
   public _routerLink: any;
   public textInput:string ="";
   public filterInput:string ="";
+  private destroyRef = inject(DestroyRef);
+  private pendingFilter?: { input: string; selector: string };
   first = 0;
   rows = 5;
   public isStricken:Boolean = true;
@@ -45,7 +50,18 @@ export class CreekComponent {
   options?: ExportCSVOptions = {
     allValues: true
   };
-  @ViewChild('creek') creekTable!: Table;
+  private _creekTable?: Table;
+  @ViewChild('creek')
+  set creekTable(table: Table | undefined) {
+    this._creekTable = table;
+    if (table && this.pendingFilter) {
+      this.applyGlobalFilter(this.pendingFilter.input, this.pendingFilter.selector);
+      this.pendingFilter = undefined;
+    }
+  }
+  get creekTable(): Table | undefined {
+    return this._creekTable;
+  }
   constructor(private router: Router, 
     appService?: AppService, indianDataService?: IndianDataService, messageService?: MessageService,
     confirmationService?: ConfirmationService, excelDataService?:ExcelDataService
@@ -58,7 +74,33 @@ export class CreekComponent {
     this._router = router;
     this._excelDataService = excelDataService;
   }
- 
+
+  ngAfterViewInit(): void {
+      this._appService?.creekInputBehaviorSubject
+        .pipe(
+          filter((x): x is object[] => Array.isArray(x) && x.length >= 2),
+          distinctUntilChanged((prev, curr) => prev[0] === curr[0] && prev[1] === curr[1]),
+          takeUntilDestroyed(this.destroyRef)
+        )
+        .subscribe((x) => {
+          const input = (x[0] as unknown as string) ?? '';
+          const selector = (x[1] as unknown as string) ?? 'contains';
+          this.applyGlobalFilter(input, selector);
+        });
+    }
+  
+    private applyGlobalFilter(input: string, selector: string): void {
+      if (!this.creekTable) {
+        this.pendingFilter = { input, selector };
+        return;
+      }
+  
+      if (input.trim().length === 0) {
+        this.creekTable.clear();
+      } else {
+        this.creekTable.filterGlobal(input, selector);
+      }
+    }
 
   getRowClass(lastName: string) {
     if (lastName === 'Stricken from roll') {
@@ -127,13 +169,13 @@ export class CreekComponent {
       label: 'CopyToExcel',
       icon: 'pi pi-copy',
       command: () => {
-        this.creekTable.exportCSV(this.options);
+        this.creekTable?.exportCSV(this.options);
       }
     }
   ];
 
   this.listofIndians$ = this._indianDataService?.getAllCreekIndians()?.pipe(
-    map((data: unknown) => {
+    map((data: DawesRollIndian[]) => {
       if (Array.isArray(data)) return data as DawesRollIndian[];
       if (typeof data === 'string') return JSON.parse(data) as DawesRollIndian[];
       return [];
@@ -141,21 +183,6 @@ export class CreekComponent {
   );
 };
 
-
-ngAfterViewInit(): void {
-  this._appService?.creekInputBehaviorSubject.subscribe((x: Array<object>) => {
-    const input = x[0] as unknown as string;
-    const selector = x[1] as unknown as string;
-
-    if (!input) return;
-
-    if (input.trim().length === 0) {
-      this.creekTable?.clear();
-    } else {
-      this.creekTable?.filterGlobal(input, selector);
-    }
-  });
-}
 
 
   onMyPage(event: TablePageEvent) {

@@ -1,4 +1,5 @@
-import { Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, DestroyRef, inject, OnInit,
+         Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEvent } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
@@ -11,7 +12,10 @@ import { PaginatorModule } from 'primeng/paginator';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
 import { ExcelDataService } from "../../../service/excel-data.service";
-import { Observable, map } from 'rxjs';
+import { Observable, map, shareReplay } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { distinctUntilChanged, filter } from 'rxjs';
+
 
 @Component({
     selector: 'app-all',
@@ -23,7 +27,7 @@ import { Observable, map } from 'rxjs';
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./all.component.scss']
 })
-export class AllComponent {
+export class AllComponent implements OnInit, AfterViewInit {
   public indian?: Indian;
   public listofIndians$?: Observable<Indian[]>;
   public _appService?: AppService;
@@ -43,7 +47,51 @@ export class AllComponent {
   options?: ExportCSVOptions = {
     allValues: true
   };
-  @ViewChild('all') allTable!: Table;
+  private destroyRef = inject(DestroyRef);
+  private pendingFilter?: { input: string; selector: string };
+
+  private _allTable?: Table;
+  @ViewChild('all')
+  set allTable(table: Table | undefined) {
+    this._allTable = table;
+    if (table && this.pendingFilter) {
+      this.applyGlobalFilter(this.pendingFilter.input, this.pendingFilter.selector);
+      this.pendingFilter = undefined;
+    }
+  }
+  get allTable(): Table | undefined {
+    return this._allTable;
+  }
+
+  ngAfterViewInit(): void {
+    this._appService?.allInputBehaviorSubject
+      .pipe(
+        filter((x): x is object[] => Array.isArray(x) && x.length >= 2),
+        distinctUntilChanged((prev, curr) => prev[0] === curr[0] && prev[1] === curr[1]),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((x) => {
+        const input = (x[0] as unknown as string) ?? '';
+        const selector = (x[1] as unknown as string) ?? 'contains';
+        this.applyGlobalFilter(input, selector);
+      });
+  }
+
+private applyGlobalFilter(input: string, selector: string): void {
+  if (!this.allTable) {
+    this.pendingFilter = { input, selector };
+    return;
+  }
+
+  const trimmed = input.trim();
+  const matchMode = selector && selector !== 'all' ? selector : 'contains';
+
+  if (trimmed.length === 0) {
+    this.allTable.filterGlobal('', matchMode);
+  } else {
+    this.allTable.filterGlobal(trimmed, matchMode);
+  }
+}
   constructor(private router: Router,  
     appService?: AppService, indianDataService?: IndianDataService, messageService?: MessageService,
     confirmationService?: ConfirmationService,
@@ -117,41 +165,30 @@ export class AllComponent {
     }
  }
 
+private normalizeIndians(data: Indian[] | string | null | undefined): Indian[] {
+  if (Array.isArray(data)) return data;
+  if (typeof data === 'string') return JSON.parse(data) as Indian[];
+  return [];
+}
+
  ngOnInit(): void {
   this.contextMenuItems = [
     {
       label: 'CopyToExcel',
       icon: 'pi pi-copy',
       command: () => {
-        this.allTable.exportCSV(this.options);
+        this.allTable?.exportCSV(this.options);
       }
     }
   ];
 
-  this.listofIndians$ = this._indianDataService?.getAllIndians()?.pipe(
-    map((data: unknown) => {
-      if (Array.isArray(data)) return data as Indian[];
-      if (typeof data === 'string') return JSON.parse(data) as Indian[];
-      return [];
-    })
-  );
+this.listofIndians$ = this._indianDataService?.getAllIndians()?.pipe(
+  map((data) => this.normalizeIndians(data as Indian[] | string)),
+  shareReplay({ bufferSize: 1, refCount: true })
+);
+
 };
 
-
-ngAfterViewInit(): void {
-  this._appService?.allInputBehaviorSubject.subscribe((x: Array<object>) => {
-    const input = x[0] as unknown as string;
-    const selector = x[1] as unknown as string;
-
-    if (!input) return;
-
-    if (input.trim().length === 0) {
-      this.allTable?.clear();
-    } else {
-      this.allTable?.filterGlobal(input, selector);
-    }
-  });
-}
 
   onMyPage(event: TablePageEvent) {
     this.first = event.first;

@@ -1,5 +1,5 @@
 export class Indian {
-     ID!: Number;
+        ID!: Number;
         Tribe!: string;
         Page!: Number;
         LastName!: string;

@@ -12,7 +12,7 @@ export class IndianDataService {
   isDebug = isDevMode();
  // public baseUrl ="";
   public baseUrl ="https://localhost:7103/DawesRollViewer";  // development url
-  // public baseUrl ="https://mysoftware-production.up.railway.app/DawesRollViewer"; // production url
+ // public baseUrl ="https://mysoftware-production.up.railway.app/DawesRollViewer"; // production url
   public getAllIndiansURL ="GetAllIndians";
   public getAllCherokeeIndiansURL ="GetAllCherokeeIndians";
   public getAllChickasawIndiansURL ="GetAllChickasawIndians";
