@@ -15,7 +15,7 @@
         currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
         [globalFilterFields]="[
             'id', 'tribe', 'page', 'lastName', 'firstName', 'middleName',
-            'suffix', 'age', 'year', 'sex', 'birthYear', 'birthState','fatherName', 'motherName', 'censusYear', 'censusLocation', 'rollNum', 'source', 'censusLink', 'catawbaRollsLink'
+            'suffix', 'age', 'year', 'sex', 'birthYear', 'birthState','fatherName', 'motherName', 'censusYear', 'censusLocation', 'rollNum', 'source'
         ]"
         (onPage)="pageChange($event)"
     >
@@ -38,9 +38,7 @@
                 <th pResizableColumn pSortableColumn="censusYear">CensusYear <p-sort-icon field="censusYear" /></th>
                 <th pResizableColumn pSortableColumn="censusLocation">CensusLocation <p-sort-icon field="censusLocation" /></th>
                 <th pResizableColumn pSortableColumn="source">Source <p-sort-icon field="source" /></th>
-                <th pResizableColumn pSortableColumn="censusLink">CensusLink <p-sort-icon field="censusLink" /></th>
-                <th pResizableColumn pSortableColumn="catawbaRollsLink">FatherName <p-sort-icon field="catawbaRollsLink" /></th>
-                <th pResizableColumn pSortableColumn="rollNum">RollNum <p-sort-icon field="rollNum" /></th>
+                <th pResizableColumn pSortableColumn="rollNum">Roll Number <p-sort-icon field="rollNum" /></th>
             </tr>
         </ng-template>
 
@@ -65,8 +63,12 @@
                 <td>{{ indian?.age }}</td>
                 <td>{{ indian?.year }}</td>
                 <td>{{ indian?.sex }}</td>
-                <td class="redtext">{{ indian?.blood }}</td>
-                <td class="orangetext">By {{ indian?.relationship }}</td>
+                <td>{{ indian?.birthYear }}</td>
+                <td>{{ indian?.birthState }}</td>
+                <td>{{ indian?.fatherName }}</td>
+                <td>{{ indian?.motherName }}</td>
+                <td>{{ indian?.censusYear }}</td>
+                <td>{{ indian?.censusLocation }}</td>
                 <td>{{ indian?.rollNum }}</td>
                 <td>{{ indian?.source }}</td>
             </tr>

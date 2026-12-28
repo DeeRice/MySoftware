@@ -1,12 +1,47 @@
 <div class="background">
   <p class="text-center">Indian Rolls Viewer</p>
-    <div class="d-flex align-items-end">
-    <label><b>Choctaw Total Number should be:</b> 28,100</label>
-    <label><b>Chickasaw Total Number should be:</b> 11, 469</label>
-    <label><b>Cherokee Total Number should be:</b> 43, 381</label>
-    <label><b>Creek Total Number should be:</b> 18, 804</label>
-    <label><b>Seminole Total Number should be:</b> 5,033</label>
+@switch (activeIndex) {
+  @case (0) { 
+    <div class="d-flex align-items-end flex-wrap gap-3">
+      <label><b>Total Number should be:</b> ?</label>
+      <label></label>
+      <label></label>
+      <label></label>
+      <label></label>
     </div>
+  }
+  @case (1) {
+    <div class="d-flex align-items-end flex-wrap gap-3">
+      <label><b>Catawba Total Number should be:</b> 2,107</label>
+      <label>&nbsp;</label>
+      <label>&nbsp;</label>
+      <br />
+      <label>&nbsp;</label>
+      <label>&nbsp;</label>
+    </div>
+  }
+  @case (2) {
+    <div class="d-flex align-items-end flex-wrap gap-3">
+      <label><b>Choctaw Total Number should be:</b> 28,100</label>
+      <label><b>Chickasaw Total Number should be:</b> 11,469</label>
+      <label><b>Cherokee Total Number should be:</b> 43,381</label>
+      <br />
+      <label><b>Creek Total Number should be:</b> 18,804</label>
+      <label><b>Seminole Total Number should be:</b> 5,033</label>
+    </div>
+  }
+  @case (3) {
+    <div class="d-flex align-items-end flex-wrap gap-3">
+      <label><b>Guion-Miller Total Number should be:</b> ?</label>
+      <label>&nbsp;</label>
+      <label>&nbsp;</label>
+      <br />
+      <label>&nbsp;</label>
+      <label>&nbsp;</label>
+    </div>
+  }
+}
+    
   <span class="p-input-icon-left span">
     <i class="pi pi-search"></i>
 <input
@@ -21,11 +56,9 @@
   <p-tabs [value]="activeIndex" [hidden]="isHidden">
     <p-tablist>
       <p-tab [value]="0" (click)="navigate('app-all', 0)">All</p-tab>
-      <p-tab [value]="1" (click)="navigate('app-choctaw', 1)">Choctaw</p-tab>
-      <p-tab [value]="2" (click)="navigate('app-chickasaw', 2)">Chickasaw</p-tab>
-      <p-tab [value]="3" (click)="navigate('app-cherokee', 3)">Cherokee</p-tab>
-      <p-tab [value]="4" (click)="navigate('app-creek', 4)">Creek</p-tab>
-      <p-tab [value]="5" (click)="navigate('app-seminole', 5)">Seminole</p-tab>
+      <p-tab [value]="1" (click)="navigate('app-catawba-roll-header', 1)">Catawba Roll</p-tab>
+      <p-tab [value]="2" (click)="navigate('app-dawes-roll-header', 2)">Dawes Roll</p-tab>
+      <p-tab [value]="3" (click)="navigate('app-guion-miller-roll-header', 3)">Guion-Miller Roll</p-tab>
     </p-tablist>
   </p-tabs>
 

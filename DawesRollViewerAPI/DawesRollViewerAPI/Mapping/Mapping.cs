@@ -148,6 +148,7 @@ namespace DawesRollViewerAPI.Mapping
             indianViewModel.MiddleName = indian.MiddleName;
             indianViewModel.Suffix = indian.Suffix;
             indianViewModel.Age = indian.Age;
+            indianViewModel.RollNum = indian.RollNum;
             indianViewModel.Year = indian.Year;
             indianViewModel.Sex = indian.Sex;
             indianViewModel.State = indian.State;
@@ -173,6 +174,7 @@ namespace DawesRollViewerAPI.Mapping
             indian.State = indianViewModel.State;
             indian.RollLink = indianViewModel.RollLink;
             indian.CensusLink = indianViewModel.CensusLink;
+            indian.RollNum = indianViewModel.RollNum;
             indian.Source = indianViewModel.Source;
             return indian;
         }

@@ -93,21 +93,18 @@ export class DawesRollHeaderComponent implements OnInit, OnDestroy {
     public filterGlobal(searchInput: string, filterText: string, tabIndex: number) {
       switch (tabIndex) {
         case 0:
-          this.appService.getFilterInputFromAllSearch(searchInput, filterText);
-          break;
-        case 1:
           this.appService.getFilterInputFromChoctawSearch(searchInput, filterText);
           break;
-        case 2:
+        case 1:
           this.appService.getFilterInputFromChickasawSearch(searchInput, filterText);
           break;
-        case 3:
+        case 2:
           this.appService.getFilterInputFromCherokeeSearch(searchInput, filterText);
           break;
-        case 4:
+        case 3:
           this.appService.getFilterInputFromCreekSearch(searchInput, filterText);
           break;
-        case 5:
+        case 4:
           this.appService.getFilterInputFromSeminoleSearch(searchInput, filterText);
           break;
         default:

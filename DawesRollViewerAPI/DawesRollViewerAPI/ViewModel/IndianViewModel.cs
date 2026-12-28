@@ -17,8 +17,8 @@ namespace DawesRollViewerAPI.ViewModel
         [BindProperty(BinderType = typeof(string), Name = "LastName", SupportsGet = true)]
         public string LastName { get; set; }
 
-        [BindProperty(BinderType = typeof(string), Name = "FirstName", SupportsGet = true)]
-        public string FirstName { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "FirstName", SupportsGet = true)]
+        public string? FirstName  { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "MiddleName", SupportsGet = true)]
         public string? MiddleName { get; set; }
@@ -26,7 +26,7 @@ namespace DawesRollViewerAPI.ViewModel
         [BindProperty(BinderType = typeof(Nullable), Name = "Suffix", SupportsGet = true)]
         public string? Suffix { get; set; }
 
-        [BindProperty(Name = "Age", SupportsGet = true)]
+        [BindProperty(BinderType = typeof(Nullable), Name = "Age", SupportsGet = true)]
         public int? Age { get; set; }
 
         [BindProperty(BinderType = typeof(Nullable), Name = "YearOrYears", SupportsGet = true)]
@@ -81,7 +81,7 @@ namespace DawesRollViewerAPI.ViewModel
         [BindProperty(BinderType = typeof(Nullable), Name = "MotherName", SupportsGet = true)]
         public string? MotherName { get; set; }
         [BindProperty(BinderType = typeof(Nullable), Name = "CensusYear", SupportsGet = true)]
-        public string? CensusYear { get; set; }
+        public int? CensusYear { get; set; }
         [BindProperty(BinderType = typeof(Nullable), Name = "CensusLocation", SupportsGet = true)]
         public string? CensusLocation { get; set; }
         [BindProperty(BinderType = typeof(Nullable), Name = "CensusLink", SupportsGet = true)]
@@ -99,5 +99,8 @@ namespace DawesRollViewerAPI.ViewModel
         public string? RollLink { get; set; }
         [BindProperty(BinderType = typeof(Nullable), Name = "CensusLink", SupportsGet = true)]
         public string? CensusLink { get; set; }
+
+        [BindProperty(BinderType = typeof(Nullable), Name = "RollNum", SupportsGet = true)]
+        public int? RollNum { get; set; }
     }   
 }

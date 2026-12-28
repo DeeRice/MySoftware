@@ -2,14 +2,15 @@ export class GuionMillerIndian {
         ID!: Number;
         Tribe!: string;
         Page!: Number;
-        RollNum!:Number;
         LastName!: string;
         FirstName?: string;
         MiddleName?: string;
         Suffix?: string;
-        State!:string;
+        Sex!: string;
         Age!: Number;
         Year?: string;
+        State!:string;
+        RollNum!:Number;
         Source!: string;
         RollLink?: string;
         CensusLink?:string;

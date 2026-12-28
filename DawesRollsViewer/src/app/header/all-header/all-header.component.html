@@ -1,0 +1,8 @@
+<div class="background">
+    <p-tabs [value]="activeIndex" [hidden]="isHidden">
+    <p-tablist>
+      <p-tab [value]="0" (click)="navigate('app-all', 0)">All</p-tab>
+      </p-tablist>
+    </p-tabs>
+  <router-outlet></router-outlet>
+</div>

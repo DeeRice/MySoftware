@@ -8,25 +8,19 @@ namespace DawesRollViewerAPI.Model
     public class Indian
     {
         [Required]
-        [Key, Column(Order = 0)]
+        [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int ID { get; set; }
 
-        [Required]
-        [Key, Column(Order = 1)]
-        public string Tribe { get; set; }
-
-        [Required]
-        [Key, Column(Order = 2)]
+  
         public int Page { get; set; }
 
-        [Required]
-        [Key, Column(Order = 3)]
+        public string Tribe { get; set; }
+
+      
         public string LastName { get; set; }
 
-        [Required]
-        [Key, Column(Order = 4)]
-        public string FirstName { get; set; }
+        public string? FirstName { get; set; }
 
         public string? MiddleName { get; set; }
         public string? Suffix { get; set; }
@@ -36,7 +30,6 @@ namespace DawesRollViewerAPI.Model
         public string? Year { get; set; }
 
         public string? Sex { get; set; }
-
         public string? Source { get; set; }
 
     }
@@ -66,7 +59,7 @@ namespace DawesRollViewerAPI.Model
         public string? BirthState { get; set; }
         public string? FatherName { get; set; }
         public string? MotherName { get; set; }
-        public string? CensusYear { get; set; }
+        public int? CensusYear { get; set; }
         public string? CensusLocation { get; set; }
         public string? CensusLink { get; set; }
         public string? CatawbaRollsLink { get; set; }
@@ -77,7 +70,7 @@ namespace DawesRollViewerAPI.Model
         public string? State { get; set; }
         public string? RollLink { get; set; }
         public string? CensusLink { get; set; }
-        public int RollNum { get; set; }
+        public int? RollNum { get; set; }
     }
 
     public class Cherokee : DawesRollIndian

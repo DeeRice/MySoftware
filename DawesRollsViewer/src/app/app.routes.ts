@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
-import { AllComponent } from './header/all/all.component';
+import { AllHeaderComponent } from './header/all-header/all-header.component';
+import { AllComponent } from './header/all-header/all/all.component';
 import { CatawbaRollHeaderComponent } from './header/catawba-roll-header/catawba-roll-header.component';
 import { CatawbaComponent } from './header/catawba-roll-header/catawba/catawba.component';
 import { DawesRollHeaderComponent } from './header/dawes-roll-header/dawes-roll-header.component';
@@ -19,8 +20,15 @@ export const routes: Routes = [
     path: 'app-header',
     component: HeaderComponent,
     children: [
-      { path: '', redirectTo: 'app-all', pathMatch: 'full' },
-      { path: 'app-all', component: AllComponent },
+      { path: '', redirectTo: 'app-all-header', pathMatch: 'full' },
+      {
+        path: 'app-all-header',
+        component: AllHeaderComponent,
+        children: [
+          { path: '', redirectTo: 'app-all', pathMatch: 'full' },
+          { path: 'app-all', component: AllComponent },
+        ],
+      },
       {
         path: 'app-catawba-roll-header',
         component: CatawbaRollHeaderComponent,

@@ -30,6 +30,7 @@ export class IndianDataService {
   public getCatawbaIndianByIDUrl ="GetCatawbaIndianByID";
   public getIndianByIDUrl ="GetIndianByID";
   public getGuionMillerIndianByIDUrl ="GetGuionMillerIndianByID";
+
   public _httpClient?: HttpClient;
   constructor(private httpClient: HttpClient) { 
     this._httpClient = httpClient;
@@ -213,7 +214,7 @@ export class IndianDataService {
     let headers = new HttpHeaders();
     headers = headers.set('Content-Type', 'application/json; charset=utf-8')
     .set('Accept', 'application/json');
-    return this._httpClient?.get<CatawbaIndian[]>(`${this.baseUrl}/${this.getAllCherokeeIndiansURL}`, { headers: headers, responseType: 'json' }).pipe(
+    return this._httpClient?.get<CatawbaIndian[]>(`${this.baseUrl}/${this.getAllCatawbaIndiansURL}`, { headers: headers, responseType: 'json' }).pipe(
       catchError(this.handleError<CatawbaIndian[]>('getAllCatawbaIndians', [], errorMessage))
     ).pipe(
       map((response: CatawbaIndian[]) => response)

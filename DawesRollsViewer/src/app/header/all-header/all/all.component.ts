@@ -4,14 +4,14 @@ import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEven
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { Indian } from '../../../model/indian';
-import { AppService } from '../../../service/app.service';
-import { IndianDataService } from '../../../service/indian-data-service';
+import { Indian } from '../../../../model/indian';
+import { AppService } from '../../../../service/app.service';
+import { IndianDataService } from '../../../../service/indian-data-service';
 import { RouterLink,Router, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { PaginatorModule } from 'primeng/paginator';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
-import { ExcelDataService } from "../../../service/excel-data.service";
+import { ExcelDataService } from "../../../../service/excel-data.service";
 import { Observable, map, shareReplay } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { distinctUntilChanged, filter } from 'rxjs';
