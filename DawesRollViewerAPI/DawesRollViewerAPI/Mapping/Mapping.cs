@@ -136,5 +136,46 @@ namespace DawesRollViewerAPI.Mapping
             indian.CatawbaRollsLink = indianViewModel.CatawbaRollsLink;
             return indian;
         }
+
+        public GuionMillerIndianViewModel MapGuionMillerRollEntityToGuionMillerRollViewModel(GuionMillerIndian indian)
+        {
+            GuionMillerIndianViewModel indianViewModel = new GuionMillerIndianViewModel();
+            indianViewModel.ID = indian.ID;
+            indianViewModel.Tribe = indian.Tribe;
+            indianViewModel.Page = indian.Page;
+            indianViewModel.LastName = indian.LastName;
+            indianViewModel.FirstName = indian.FirstName;
+            indianViewModel.MiddleName = indian.MiddleName;
+            indianViewModel.Suffix = indian.Suffix;
+            indianViewModel.Age = indian.Age;
+            indianViewModel.Year = indian.Year;
+            indianViewModel.Sex = indian.Sex;
+            indianViewModel.State = indian.State;
+            indianViewModel.RollLink = indian.RollLink;
+            indianViewModel.CensusLink = indian.CensusLink;
+            indianViewModel.Source = indian.Source;
+            return indianViewModel;     
+        }
+
+        public GuionMillerIndian MapGuionMillerRollViewModelToGuionMillerRollEntity(GuionMillerIndianViewModel indianViewModel)
+        {
+            GuionMillerIndian indian = new GuionMillerIndian();
+            indian.ID = indianViewModel.ID;
+            indian.Tribe = indianViewModel.Tribe;
+            indian.Page = indianViewModel.Page;
+            indian.LastName = indianViewModel.LastName;
+            indian.FirstName = indianViewModel.FirstName;
+            indian.MiddleName = indianViewModel.MiddleName;
+            indian.Suffix = indianViewModel.Suffix;
+            indian.Age = indianViewModel.Age;
+            indian.Year = indianViewModel.Year;
+            indian.Sex = indianViewModel.Sex;
+            indian.State = indianViewModel.State;
+            indian.RollLink = indianViewModel.RollLink;
+            indian.CensusLink = indianViewModel.CensusLink;
+            indian.Source = indianViewModel.Source;
+            return indian;
+        }
     }
 }
+          

@@ -4,7 +4,7 @@ import { Indian } from '../model/indian';
 import { CatawbaIndian } from '../model/catawba-indian';
 import { saveAs } from 'file-saver';
 import ExcelJS from 'exceljs';
-import { AddIndianTable } from '../model/add-indian-table';
+import { IndianTableHeaderInformation } from '../model/indian-table-header-information';
 
 
 interface ColumnDef {
@@ -20,7 +20,7 @@ public listofIndians: Indian[] = [];
 public listofDawesRollIndians: DawesRollIndian[] = [];
 public listofCatawbaIndians: CatawbaIndian[] = [];
 
-public addIndianTitles?: AddIndianTable[] = [
+public indianTableHeaderInformation?: IndianTableHeaderInformation[] = [
     { titleName: "ID", formName: "ID" },
     { titleName: "Tribe", formName: "Tribe" },
     { titleName: "Page", formName: "Page" },
@@ -54,7 +54,7 @@ public addIndianTitles?: AddIndianTable[] = [
 
     const dataToExport = this.listofIndians || this.listofCatawbaIndians || this.listofDawesRollIndians;
 
-    worksheet.columns = this.addIndianTitles!.map(col => ({
+    worksheet.columns = this.indianTableHeaderInformation!.map(col => ({
       header: col.titleName,
       key: col.formName,
       width: Math.max(col.titleName!.length + 4, 15)
@@ -62,7 +62,7 @@ public addIndianTitles?: AddIndianTable[] = [
 
     dataToExport.forEach(row => {
       const rowData: Record<string, any> = {};
-      this.addIndianTitles!.forEach(col => {
+      this.indianTableHeaderInformation!.forEach(col => {
         if (!col.formName) return;
         const key = col.formName as keyof Indian;
         rowData[String(key)] = row[key] ?? '';

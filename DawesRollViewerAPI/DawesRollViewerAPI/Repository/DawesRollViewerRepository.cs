@@ -180,6 +180,19 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
+        public async Task<GuionMiller> GetGuionMillerIndianByID(int? IndianID)
+        {
+            try
+            {
+                return await _appDbContext.GuionMiller
+                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public async Task<List<Cherokee>> GetAllCherokeeIndians()
         {
             return await _appDbContext.Cherokee.ToListAsync();
@@ -203,6 +216,11 @@ namespace DawesRollViewerAPI.Repository
         public async Task<List<Catawba>> GetAllCatawbaIndians()
         {
             return await _appDbContext.Catawba.ToListAsync();
+        }
+
+        public async Task<List<GuionMiller>> GetAllGuionMillerIndians()
+        {
+            return await _appDbContext.GuionMiller.ToListAsync();
         }
 
         public async Task<List<Indian>> GetAllIndians()

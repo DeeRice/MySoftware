@@ -13,11 +13,9 @@ import { filter, Subscription } from 'rxjs';
 
 const ROUTE_TO_TAB_INDEX: Record<string, number> = {
   all: 0,
-  choctaw: 1,
-  chickasaw: 2,
-  cherokee: 3,
-  creek: 4,
-  seminole: 5,
+  catawbaheader: 1,
+  dawesheader: 2,
+  guionmillerheader: 3
 };
 
 @Component({

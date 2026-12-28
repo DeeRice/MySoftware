@@ -72,6 +72,14 @@ namespace DawesRollViewerAPI.Model
         public string? CatawbaRollsLink { get; set; }
     }
 
+    public class GuionMillerIndian : Indian
+    {
+        public string? State { get; set; }
+        public string? RollLink { get; set; }
+        public string? CensusLink { get; set; }
+        public int RollNum { get; set; }
+    }
+
     public class Cherokee : DawesRollIndian
     {
         public Cherokee() { }
@@ -96,5 +104,10 @@ namespace DawesRollViewerAPI.Model
     public class Catawba : CatawbaRollIndian
     {
         public Catawba() { }
+    }
+
+    public class GuionMiller : GuionMillerIndian
+    {
+        public GuionMiller() { }
     }
 }

@@ -1,0 +1,21 @@
+<div class="background">
+    <div class="d-flex align-items-end">
+    <label><b>Choctaw Total Number should be:</b> 28,100</label>
+    <label><b>Chickasaw Total Number should be:</b> 11,469</label>
+    <label><b>Cherokee Total Number should be:</b> 43,381</label>
+    <label><b>Creek Total Number should be:</b> 18,804</label>
+    <label><b>Seminole Total Number should be:</b> 5,033</label>
+    </div>
+  <p-tabs [value]="activeIndex" [hidden]="isHidden">
+    <p-tablist>
+      <p-tab [value]="0" (click)="navigate('app-all', 0)">All</p-tab>
+      <p-tab [value]="1" (click)="navigate('app-choctaw', 1)">Choctaw</p-tab>
+      <p-tab [value]="2" (click)="navigate('app-chickasaw', 2)">Chickasaw</p-tab>
+      <p-tab [value]="3" (click)="navigate('app-cherokee', 3)">Cherokee</p-tab>
+      <p-tab [value]="4" (click)="navigate('app-creek', 4)">Creek</p-tab>
+      <p-tab [value]="5" (click)="navigate('app-seminole', 5)">Seminole</p-tab>
+    </p-tablist>
+  </p-tabs>
+
+  <router-outlet></router-outlet>
+</div>

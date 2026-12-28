@@ -82,6 +82,15 @@ namespace DawesRollViewerAPI.Controllers
             return Ok(CatawbaIndianViewModel);
         }
 
+        // GET: DawesRollViewer/GetGuionMillerIndianByID
+        [HttpGet]
+        public async Task<IActionResult> GetGuionMillerIndianByID(int? IndianID)
+        {
+            var result = await _IDawesRollViewerRepository.GetGuionMillerIndianByID(IndianID);
+            var GuionMillerIndianViewModel = _mapper.MapGuionMillerRollEntityToGuionMillerRollViewModel(result);
+            return Ok(GuionMillerIndianViewModel);
+        }
+
         // GET: DawesRollViewer/GetAllCherokeeIndians
         [HttpGet]
         public async Task<IActionResult> GetAllCherokeeIndians()
@@ -157,6 +166,17 @@ namespace DawesRollViewerAPI.Controllers
                 .Select(x => _mapper.MapCatawbaRollEntityToCatawbaRollViewModel(x))
                 .ToList();
             return Ok(listOfAllCatawbaIndians);
+        }
+
+        // GET: DawesRollViewer/GetAllGuionMillerIndians
+        [HttpGet]
+        public async Task<IActionResult> GetAllGuionMillerIndians()
+        {
+            var result = await _IDawesRollViewerRepository.GetAllGuionMillerIndians();
+            var listOfAllGuionMillerIndians = result
+                .Select(x => _mapper.MapGuionMillerRollEntityToGuionMillerRollViewModel(x))
+                .ToList();
+            return Ok(listOfAllGuionMillerIndians);
         }
     }
 }

@@ -90,4 +90,14 @@ namespace DawesRollViewerAPI.ViewModel
         [BindProperty(BinderType = typeof(Nullable), Name = "CatawbaRollsLink", SupportsGet = true)]
         public string? CatawbaRollsLink { get; set; }
     }
+
+    public class GuionMillerIndianViewModel : IndianViewModel
+    {
+        [BindProperty(BinderType = typeof(Nullable), Name = "State", SupportsGet = true)]
+        public string? State { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "RollLink", SupportsGet = true)]
+        public string? RollLink { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "CensusLink", SupportsGet = true)]
+        public string? CensusLink { get; set; }
+    }   
 }

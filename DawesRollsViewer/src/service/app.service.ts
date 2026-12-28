@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AddIndianTable } from '../model/add-indian-table';
+import { IndianTableHeaderInformation } from '../model/indian-table-header-information';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
@@ -12,9 +12,12 @@ export class AppService {
   public choctawInputBehaviorSubject:BehaviorSubject<object[]> = new BehaviorSubject<object[]>([]);
   public creekInputBehaviorSubject:BehaviorSubject<object[]> = new BehaviorSubject<object[]>([]);
   public seminoleInputBehaviorSubject:BehaviorSubject<object[]> = new BehaviorSubject<object[]>([]);
+  public catawbaInputBehaviorSubject:BehaviorSubject<object[]> = new BehaviorSubject<object[]>([]);
+  public guionMillerInputBehaviorSubject:BehaviorSubject<object[]> = new BehaviorSubject<object[]>([]);
   public refreshTables:BehaviorSubject<string> = new BehaviorSubject<string>("");
   public activeIndex:BehaviorSubject<number> = new BehaviorSubject<number>(0);
-  public addIndianTitles?: AddIndianTable[] = [
+  
+  public indianTableHeaderInformation?: IndianTableHeaderInformation[] = [
     { titleName: "ID", formName: "ID" },
     { titleName: "Tribe", formName: "Tribe" },
     { titleName: "Page", formName: "Page" },
@@ -55,6 +58,17 @@ export class AppService {
   public getFilterInputFromSeminoleSearch(searchInput:string, filter: string) {
     this.seminoleInputBehaviorSubject.next([searchInput as unknown as object, filter as unknown as object]);
   }
+
+  public getFilterInputFromGuionMillerSearch(searchInput:string, filter: string)
+  {
+    this.guionMillerInputBehaviorSubject.next([searchInput as unknown as object, filter as unknown as object]);
+  }
+
+  public getFilterInputFromCatawbaSearch(searchInput:string, filter: string)
+  {
+    this.catawbaInputBehaviorSubject.next([searchInput as unknown as object, filter as unknown as object]);
+  }
+
   refreshHeaderTable(refresh: string) {
     this.refreshTables.next(refresh);
   }

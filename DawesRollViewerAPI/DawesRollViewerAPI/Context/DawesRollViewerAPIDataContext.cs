@@ -98,6 +98,20 @@ namespace DawesRollViewerAPI.Context
                 b.Property(e => e.ID).ValueGeneratedOnAdd().
                 Metadata.SetBeforeSaveBehavior(PropertySaveBehavior.Save);
             });
+            modelBuilder.Entity<GuionMiller>(b =>
+            {
+                b.HasKey(e => new {
+                    e.ID,
+                    e.Page,
+                    e.Tribe,
+                    e.LastName,
+                    e.Source,
+                    e.RollNum
+                });
+                b.Property(e => e.ID).UseIdentityColumn();
+                b.Property(e => e.ID).ValueGeneratedOnAdd().
+                Metadata.SetBeforeSaveBehavior(PropertySaveBehavior.Save);
+            });
         }
 
         public virtual DbSet<Cherokee> Cherokee { get; set; } = null!;
@@ -106,6 +120,7 @@ namespace DawesRollViewerAPI.Context
         public virtual DbSet<Creek> Creek { get; set; } = null!;
         public virtual DbSet<Seminole> Seminole { get; set; } = null!;
         public virtual DbSet<Catawba> Catawba { get; set; } = null!;
+        public virtual DbSet<GuionMiller> GuionMiller { get; set; } = null!;
         public new int SaveChanges()
         {
             return base.SaveChanges();
