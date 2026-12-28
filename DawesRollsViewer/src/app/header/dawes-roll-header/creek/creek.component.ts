@@ -4,16 +4,16 @@ import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEven
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { Indian } from '../../../model/indian';
-import { AppService } from '../../../service/app.service';
-import { IndianDataService } from '../../../service/indian-data-service';
+import { Indian } from '../../../../model/indian';
+import { AppService } from '../../../../service/app.service';
+import { IndianDataService } from '../../../../service/indian-data-service';
 import { RouterLink,Router, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { PaginatorModule } from 'primeng/paginator';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
-import { ExcelDataService } from "../../../service/excel-data.service";
+import { ExcelDataService } from "../../../../service/excel-data.service";
 import { Observable, map } from 'rxjs';
-import { DawesRollIndian } from '../../../model/dawes-roll-indian';
+import { DawesRollIndian } from '../../../../model/dawes-roll-indian';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { distinctUntilChanged, filter } from 'rxjs';
 
@@ -81,8 +81,7 @@ export class CreekComponent implements OnInit, AfterViewInit {
           filter((x): x is object[] => Array.isArray(x) && x.length >= 2),
           distinctUntilChanged((prev, curr) => prev[0] === curr[0] && prev[1] === curr[1]),
           takeUntilDestroyed(this.destroyRef)
-        )
-        .subscribe((x) => {
+        ).subscribe((x) => {
           const input = (x[0] as unknown as string) ?? '';
           const selector = (x[1] as unknown as string) ?? 'contains';
           this.applyGlobalFilter(input, selector);

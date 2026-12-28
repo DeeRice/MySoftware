@@ -9,11 +9,11 @@ import { FormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DatePickerModule } from 'primeng/datepicker';
 import { TableModule } from 'primeng/table';
-import { CherokeeComponent } from './header/cherokee/cherokee.component';
-import { ChickasawComponent } from './header/chickasaw/chickasaw.component';
-import { ChoctawComponent } from './header/choctaw/choctaw.component';
-import { CreekComponent } from './header/creek/creek.component';
-import { SeminoleComponent } from './header/seminole/seminole.component';
+import { CherokeeComponent } from './header/dawes-roll-header/cherokee/cherokee.component';
+import { ChickasawComponent } from './header/dawes-roll-header/chickasaw/chickasaw.component';
+import { ChoctawComponent } from './header/dawes-roll-header/choctaw/choctaw.component';
+import { CreekComponent } from './header/dawes-roll-header/creek/creek.component';
+import { SeminoleComponent } from './header/dawes-roll-header/seminole/seminole.component';
 import { ButtonModule } from 'primeng/button';
 
 @Component({

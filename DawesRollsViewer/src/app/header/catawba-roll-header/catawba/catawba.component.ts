@@ -28,7 +28,7 @@ import { CatawbaIndian } from '../../../../model/catawba-indian';
   styleUrls: ['./catawba.component.scss'],
 })
 export class CatawbaComponent implements OnInit, AfterViewInit {
- public indian?: CatawbaIndian;
+  public indian?: CatawbaIndian;
   public listofIndians$?: Observable<CatawbaIndian[]>;
   public _appService?: AppService;
   public _indianDataService?: IndianDataService;

@@ -1,6 +1,6 @@
 <div class="card">
 <p-table #all [value]="(listofIndians$ | async) ?? []"
-    [columns]="$safeNavigationMigration(_appService?.addIndianTitles)"
+    [columns]="$safeNavigationMigration(_appService?.indianTableHeaderInformation)"
     [paginator]="true"
     [rows]="rows"
     [first]="first"
