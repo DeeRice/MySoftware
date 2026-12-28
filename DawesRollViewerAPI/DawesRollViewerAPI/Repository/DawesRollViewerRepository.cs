@@ -215,36 +215,12 @@ namespace DawesRollViewerAPI.Repository
 
         public async Task<List<Catawba>> GetAllCatawbaIndians()
         {
-            return await _appDbContext.Catawba
-              .AsNoTracking()
-              .Select(g => new Catawba
-              {
-                  ID = g.ID,
-                  Tribe = g.Tribe ?? string.Empty,
-                  Page = g.Page,
-                  LastName = g.LastName ?? string.Empty,
-                  FirstName = g.FirstName ?? string.Empty,
-                  MiddleName = g.MiddleName ?? string.Empty
-
-              })
-              .ToListAsync();
+            return await _appDbContext.Catawba.ToListAsync();
         }
 
         public async Task<List<GuionMiller>> GetAllGuionMillerIndians()
         {
-            return await _appDbContext.GuionMiller
-    .AsNoTracking()
-    .Select(g => new GuionMiller
-    {
-        ID = g.ID,
-        Tribe = g.Tribe ?? string.Empty,
-        Page = g.Page,
-        LastName = g.LastName ?? string.Empty,
-        FirstName = g.FirstName ?? string.Empty,
-        MiddleName = g.MiddleName ?? string.Empty
-    
-    })
-    .ToListAsync();
+            return await _appDbContext.GuionMiller.ToListAsync();
         }
 
         public async Task<List<Indian>> GetAllIndians()
