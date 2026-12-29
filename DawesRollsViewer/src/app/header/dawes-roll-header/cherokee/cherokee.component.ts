@@ -225,6 +225,7 @@ private _cherokeeTable?: Table;
   }
   
   goToDetailPage(id: string, tribe: string) {
+    debugger;
     this.router.navigate(['/app-indian-details', id], {
       queryParams: { tribe }
     });

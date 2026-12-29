@@ -91,20 +91,21 @@ export class DawesRollHeaderComponent implements OnInit, OnDestroy {
     }
   
     public filterGlobal(searchInput: string, filterText: string, tabIndex: number) {
-      switch (tabIndex) {
-        case 0:
+      var url = window.location.href; 
+      switch (true) {
+        case url.includes('/products'):
           this.appService.getFilterInputFromChoctawSearch(searchInput, filterText);
           break;
-        case 1:
+        case url.includes('/products'):
           this.appService.getFilterInputFromChickasawSearch(searchInput, filterText);
           break;
-        case 2:
+        case url.includes('/products'):
           this.appService.getFilterInputFromCherokeeSearch(searchInput, filterText);
           break;
-        case 3:
+        case url.includes('/products'):
           this.appService.getFilterInputFromCreekSearch(searchInput, filterText);
           break;
-        case 4:
+        case url.includes('/products'):
           this.appService.getFilterInputFromSeminoleSearch(searchInput, filterText);
           break;
         default:

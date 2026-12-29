@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { IndianDataService } from '../../service/indian-data-service';
@@ -10,9 +10,12 @@ import { Indian } from '../../model/indian';
 import { ButtonModule } from 'primeng/button';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgOptimizedImage } from '@angular/common';
-import { Observable, map, switchMap } from 'rxjs';
 import { DawesRollIndian } from '../../model/dawes-roll-indian';
 import { CatawbaIndian } from '../../model/catawba-indian';
+import { combineLatest, EMPTY, of, Observable } from 'rxjs';
+import { catchError, map, switchMap } from 'rxjs/operators';
+
+type Tribe = 'Cherokee' | 'Chickasaw' | 'Choctaw' | 'Creek' | 'Seminole';
 
 @Component({
   selector: 'app-indian-details',
@@ -30,39 +33,93 @@ import { CatawbaIndian } from '../../model/catawba-indian';
   styleUrls: ['./indian-details.component.scss']
 })
 export class IndianDetailsComponent {
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly indianDataService = inject(IndianDataService);
 
-  public indian$!: Observable<DawesRollIndian>;
+  private readonly tribeFetchers: Record<
+    Tribe,
+    (id: number, tribeRelationship: string) => Observable<DawesRollIndian> | undefined
+  > = {
+    Cherokee: (id, tribeRelationship) =>
+      this.indianDataService.getCherokeeIndianByID(id, tribeRelationship),
+    Chickasaw: (id, tribeRelationship) =>
+      this.indianDataService.getChickasawIndianByID(id, tribeRelationship),
+    Choctaw: (id, tribeRelationship) =>
+      this.indianDataService.getChoctawIndianByID(id, tribeRelationship),
+    Creek: (id, tribeRelationship) =>
+      this.indianDataService.getCreekIndianByID(id, tribeRelationship),
+    Seminole: (id, tribeRelationship) =>
+      this.indianDataService.getSeminoleIndianByID(id, tribeRelationship),
+  };
+
+  indian$!: Observable<DawesRollIndian | null>;
+
 
   constructor(
     private sanitizer: DomSanitizer,
-    private activatedRoute: ActivatedRoute,
     private router: Router,
     private appService: AppService,
-    private indianDataService: IndianDataService,
     private messageService: MessageService,
     private confirmationService: ConfirmationService
   ) {}
 
-  ngOnInit() {
-    this.indian$ = this.activatedRoute.paramMap.pipe(
-      switchMap(params => {
-        const id = params.get('id');
-        const tribe = this.activatedRoute.snapshot.queryParamMap.get('tribe');
+  ngOnInit(): void {
+    this.indian$ = combineLatest([
+      this.activatedRoute.paramMap,
+      this.activatedRoute.queryParamMap,
+    ]).pipe(
+      switchMap(([params, queryParams]) => {
+        const idParam = params.get('id');
+        const tribe = queryParams.get('tribe') as Tribe | null;
+        const tribeRelationship = queryParams.get('tribeRelationship')?.trim() ?? '';
+        const id = idParam ? Number(idParam) : NaN;
 
-        if (!id || !tribe) throw new Error('Missing id or tribe');
+        if (
+          !Number.isFinite(id) ||
+          id <= 0 ||
+          !tribe ||
+          !this.isTribe(tribe) ||
+          !tribeRelationship
+        ) {
+          return of(null);
+        }
 
-        const map: any = {
-          Cherokee: this.indianDataService.getCherokeeIndianByID,
-          Chickasaw: this.indianDataService.getChickasawIndianByID,
-          Choctaw: this.indianDataService.getChoctawIndianByID,
-          Creek: this.indianDataService.getCreekIndianByID,
-          Seminole: this.indianDataService.getSeminoleIndianByID
-        };
+        const request$ = this.tribeFetchers[tribe](id, tribeRelationship);
+        if (!request$) {
+          return of(null);
+        }
 
-        return map[tribe]?.call(this.indianDataService, +id);
-      }),
-      map((data: any) => typeof data === 'string' ? JSON.parse(data) : data)
+        return request$.pipe(
+          map((data) => this.parseResponse(data)),
+          catchError((err) => {
+            console.error('Failed to load Indian record:', err);
+            return of(null);
+          })
+        );
+      })
     );
+  }
+
+  private isTribe(value: string): value is Tribe {
+    return value in this.tribeFetchers;
+  }
+
+  private parseResponse(
+    data: DawesRollIndian | string | null | undefined
+  ): DawesRollIndian | null {
+    if (!data) {
+      return null;
+    }
+
+    if (typeof data !== 'string') {
+      return data;
+    }
+
+    try {
+      return JSON.parse(data) as DawesRollIndian;
+    } catch {
+      return null;
+    }
   }
 
   goBackToIndianGrid() {

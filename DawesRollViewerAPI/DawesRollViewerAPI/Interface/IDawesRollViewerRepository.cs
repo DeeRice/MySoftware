@@ -5,14 +5,14 @@ namespace DawesRollViewerAPI.Interface
 {
     public interface IDawesRollViewerRepository
     {
-        Task<Indian> GetIndianByID(int? IndianID);
-        Task<Cherokee> GetCherokeeIndianByID(int? IndianID);
-        Task<Choctaw> GetChoctawIndianByID(int? IndianID);
-        Task<Chickasaw> GetChickasawIndianByID(int? IndianID);
-        Task<Creek> GetCreekIndianByID(int? IndianID);
-        Task<Seminole> GetSeminoleIndianByID(int? IndianID);
-        Task<Catawba> GetCatawbaIndianByID(int? IndianID);
-        Task<GuionMiller> GetGuionMillerIndianByID(int? IndianID);
+        Task<Indian> GetIndianByID(int? IndianID, string TribeRelationship);
+        Task<Cherokee> GetCherokeeIndianByID(int? IndianID, string TribeRelationship);
+        Task<Choctaw> GetChoctawIndianByID(int? IndianID, string TribeRelationship);
+        Task<Chickasaw> GetChickasawIndianByID(int? IndianID, string TribeRelationship);
+        Task<Creek> GetCreekIndianByID(int? IndianID, string TribeRelationship);
+        Task<Seminole> GetSeminoleIndianByID(int? IndianID, string TribeRelationship);
+        Task<Catawba> GetCatawbaIndianByID(int? IndianID, string TribeRelationship);
+        Task<GuionMiller> GetGuionMillerIndianByID(int? IndianID, string TribeRelationship);
         Task<List<Indian>> GetAllIndians();
         Task<List<Choctaw>> GetAllChoctawIndians();
         Task<List<Cherokee>> GetAllCherokeeIndians();

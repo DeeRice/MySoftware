@@ -87,8 +87,9 @@ export class CatawbaRollHeaderComponent implements OnInit, OnDestroy {
     }
   
     public filterGlobal(searchInput: string, filterText: string, tabIndex: number) {
-      switch (tabIndex) {
-        case 0:
+      var url = window.location.href; 
+      switch (true) {
+        case url.includes('/app-catawba'):
           this.appService.getFilterInputFromCatawbaSearch(searchInput, filterText);
           break;
        default: break;

@@ -29,7 +29,7 @@
       <label><b>Cherokee Total Number should be:</b> 43,381</label>
       <br />
       <label><b>Creek Total Number should be:</b> 18,804</label>
-      <label><b>Seminole Total Number should be:</b> 5,033</label>
+      <label><b>Seminole Total Number should be:</b> 3,134</label>
     </div>
   }
   @case (3) {
@@ -51,12 +51,12 @@
   pInputText
   type="text"
   [(ngModel)]="searchInput"
-  (input)="filterGlobal(searchInput, 'contains', activeIndex)"
+  (input)="filterGlobal(searchInput, 'contains')"
   placeholder="Grid Search Filter"
 />
   </span>
 
-  <p-tabs [value]="activeIndex" [hidden]="isHidden">
+  <p-tabs [(value)]="activeIndex" [hidden]="isHidden" (valueChange)="onTabChange(activeIndex)">
     <p-tablist>
       <p-tab [value]="0" (click)="navigate('app-all', 0)">All</p-tab>
       <p-tab [value]="1" (click)="navigate('app-catawba-roll-header', 1)">Catawba Roll</p-tab>

@@ -18,7 +18,7 @@ namespace DawesRollViewerAPI.Repository
             this._appDbContext = appDbContext;
         }
 
-        public async Task<Indian> GetIndianByID(int? IndianID)
+        public async Task<Indian> GetIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
@@ -88,12 +88,24 @@ namespace DawesRollViewerAPI.Repository
                     Year = x.Year,
                     Source = x.Source
                 });
+                var guionMiller = _appDbContext.GuionMiller.Select(x => new Indian
+                {
+                    ID = x.ID,
+                    Tribe = x.Tribe,
+                    LastName = x.LastName,
+                    FirstName = x.FirstName,
+                    MiddleName = x.MiddleName,
+                    Age = x.Age,
+                    Year = x.Year,
+                    Source = x.Source
+                });
                 return await creek
                     ?.Concat(cherokee)
                     ?.Concat(choctaw)
                     ?.Concat(chickasaw)
                     ?.Concat(seminole)
-                    ?.Concat(catawba).Where(x => x.ID == IndianID)
+                    ?.Concat(catawba)
+                    ?.Concat(guionMiller).Where(x => x.ID == IndianID && x.Tribe == TribeRelationship)
                     ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
@@ -102,12 +114,12 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
-        public async Task<Cherokee> GetCherokeeIndianByID(int? IndianID)
+        public async Task<Cherokee> GetCherokeeIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
                 return await _appDbContext.Cherokee
-                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
             }
             catch (Exception ex)
             {
@@ -115,12 +127,12 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
-        public async Task<Choctaw> GetChoctawIndianByID(int? IndianID)
+        public async Task<Choctaw> GetChoctawIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
                 return await _appDbContext.Choctaw
-                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
             }
             catch (Exception ex)
             {
@@ -128,12 +140,12 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
-        public async Task<Chickasaw> GetChickasawIndianByID(int? IndianID)
+        public async Task<Chickasaw> GetChickasawIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
                 return await _appDbContext.Chickasaw
-                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
             }
             catch (Exception ex)
             {
@@ -141,12 +153,12 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
-        public async Task<Creek> GetCreekIndianByID(int? IndianID)
+        public async Task<Creek> GetCreekIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
                 return await _appDbContext.Creek
-                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
             }
             catch (Exception ex)
             {
@@ -154,12 +166,12 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
-        public async Task<Seminole> GetSeminoleIndianByID(int? IndianID)
+        public async Task<Seminole> GetSeminoleIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
                 return await _appDbContext.Seminole
-                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
             }
             catch (Exception ex)
             {
@@ -167,12 +179,12 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
-        public async Task<Catawba> GetCatawbaIndianByID(int? IndianID)
+        public async Task<Catawba> GetCatawbaIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
                 return await _appDbContext.Catawba
-                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
             }
             catch (Exception ex)
             {
@@ -180,12 +192,12 @@ namespace DawesRollViewerAPI.Repository
             }
         }
 
-        public async Task<GuionMiller> GetGuionMillerIndianByID(int? IndianID)
+        public async Task<GuionMiller> GetGuionMillerIndianByID(int? IndianID, string TribeRelationship)
         {
             try
             {
                 return await _appDbContext.GuionMiller
-                    .FirstOrDefaultAsync(e => e.ID == IndianID);
+                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
             }
             catch (Exception ex)
             {

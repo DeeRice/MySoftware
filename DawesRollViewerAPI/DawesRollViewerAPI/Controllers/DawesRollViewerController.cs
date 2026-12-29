@@ -19,36 +19,36 @@ namespace DawesRollViewerAPI.Controllers
 
         // GET: DawesRollViewer/GetIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetIndianByID(int? IndianID)
+        public async Task<IActionResult> GetIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetIndianByID(IndianID, TribeRelationship);
             var IndianViewModel = _mapper.MapEntityToViewModel(result);
             return Ok(IndianViewModel);
         }
 
         // GET: DawesRollViewer/GetCherokeeIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetCherokeeIndianByID(int? IndianID)
+        public async Task<IActionResult> GetCherokeeIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetCherokeeIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetCherokeeIndianByID(IndianID, TribeRelationship);
             var CherokeeIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
             return Ok(CherokeeIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetChoctawIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetChoctawIndianByID(int? IndianID)
+        public async Task<IActionResult> GetChoctawIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetChoctawIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetChoctawIndianByID(IndianID, TribeRelationship);
             var ChoctawIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
             return Ok(ChoctawIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetChickasawIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetChickasawIndianByID(int? IndianID)
+        public async Task<IActionResult> GetChickasawIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetChickasawIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetChickasawIndianByID(IndianID, TribeRelationship);
             var ChickasawIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
             return Ok(ChickasawIndianViewModel);
         }
@@ -56,9 +56,9 @@ namespace DawesRollViewerAPI.Controllers
 
         // GET: DawesRollViewer/GetCreekIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetCreekIndianByID(int? IndianID)
+        public async Task<IActionResult> GetCreekIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetCreekIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetCreekIndianByID(IndianID, TribeRelationship);
             var CreekIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
             return Ok(CreekIndianViewModel);
         }
@@ -66,27 +66,27 @@ namespace DawesRollViewerAPI.Controllers
 
         // GET: DawesRollViewer/GetSeminoleIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetSeminoleIndianByID(int? IndianID)
+        public async Task<IActionResult> GetSeminoleIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetSeminoleIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetSeminoleIndianByID(IndianID, TribeRelationship);
             var SeminoleIndianViewModel = _mapper.MapDawesRollEntityToDawesRollViewModel(result);
             return Ok(SeminoleIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetCatawbaIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetCatawbaIndianByID(int? IndianID)
+        public async Task<IActionResult> GetCatawbaIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetCatawbaIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetCatawbaIndianByID(IndianID, TribeRelationship);
             var CatawbaIndianViewModel = _mapper.MapCatawbaRollEntityToCatawbaRollViewModel(result);
             return Ok(CatawbaIndianViewModel);
         }
 
         // GET: DawesRollViewer/GetGuionMillerIndianByID
         [HttpGet]
-        public async Task<IActionResult> GetGuionMillerIndianByID(int? IndianID)
+        public async Task<IActionResult> GetGuionMillerIndianByID(int? IndianID, string TribeRelationship)
         {
-            var result = await _IDawesRollViewerRepository.GetGuionMillerIndianByID(IndianID);
+            var result = await _IDawesRollViewerRepository.GetGuionMillerIndianByID(IndianID, TribeRelationship);
             var GuionMillerIndianViewModel = _mapper.MapGuionMillerRollEntityToGuionMillerRollViewModel(result);
             return Ok(GuionMillerIndianViewModel);
         }

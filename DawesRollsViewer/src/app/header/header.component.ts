@@ -39,7 +39,7 @@ const ROUTE_TO_TAB_INDEX: Record<string, number> = {
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
-  public activeIndex = 0;
+  activeIndex = 0;
   isHidden = false;
   public searchInput = '';
   private routerSub?: Subscription;
@@ -63,6 +63,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
       });
   }
 
+onTabChange(newValue: string | number) {
+    
+}
   ngOnDestroy() {
     this.routerSub?.unsubscribe();
   }
@@ -89,26 +92,33 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  public filterGlobal(searchInput: string, filterText: string, tabIndex: number) {
-    switch (tabIndex) {
-      case 0:
+  public filterGlobal(searchInput: string, filterText: string) {
+    var url = window.location.href; 
+    switch (true) {
+      case url.includes('/app-all'):
         this.appService.getFilterInputFromAllSearch(searchInput, filterText);
         break;
-      case 1:
+      case url.includes('/app-choctaw'):
         this.appService.getFilterInputFromChoctawSearch(searchInput, filterText);
         break;
-      case 2:
+      case url.includes('/app-chickasaw'):
         this.appService.getFilterInputFromChickasawSearch(searchInput, filterText);
         break;
-      case 3:
+      case url.includes('/app-cherokee'):
         this.appService.getFilterInputFromCherokeeSearch(searchInput, filterText);
         break;
-      case 4:
+      case url.includes('/app-creek'):
         this.appService.getFilterInputFromCreekSearch(searchInput, filterText);
         break;
-      case 5:
+      case url.includes('/app-seminole'):
         this.appService.getFilterInputFromSeminoleSearch(searchInput, filterText);
         break;
+      case url.includes('/app-catawba'):
+          this.appService.getFilterInputFromCatawbaSearch(searchInput, filterText);
+          break;
+      case url.includes('/app-guion-miller-cherokee'):
+            this.appService.getFilterInputFromGuionMillerSearch(searchInput, filterText);
+            break;
       default:
         break;
     }
