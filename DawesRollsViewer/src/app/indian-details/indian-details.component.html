@@ -1,67 +1,193 @@
-<ng-container *ngIf="indian$ | async as person">
+<p-toast position="top-right" />
+
+<p-dialog
+  [(visible)]="isLoading"
+  [modal]="true"
+  [closable]="false"
+  [draggable]="false"
+  [resizable]="false"
+  [showHeader]="false"
+  styleClass="loading-dialog"
+>
+  <div class="loading-popup">
+    <p-progress-spinner
+      strokeWidth="4"
+      animationDuration=".8s"
+      [style]="{ width: '64px', height: '64px' }"
+    />
+    <div class="loading-title">Loading Record Details...</div>
+    <div class="loading-subtitle">Fetching data from the API</div>
+  </div>
+</p-dialog>
+
+<ng-container *ngIf="indian$ | async as person; else noRecord">
 
   <h3 class="centered-header">Job Details</h3>
-
   <table class="table">
     <tbody>
       <tr>
-        <td><b>Last Name</b></td>
+        <td class="no-wrap"><b>Last Name</b></td>
         <td>{{ person.LastName }}</td>
-        <td><b>Suffix</b></td>
+        <td class="no-wrap"><b>Suffix</b></td>
         <td>{{ person.Suffix }}</td>
-        <td><b>First Name</b></td>
+        <td class="no-wrap"><b>First Name</b></td>
         <td>{{ person.FirstName }}</td>
-        <td><b>Middle Name</b></td>
+        <td class="no-wrap"><b>Middle Name</b></td>
         <td>{{ person.MiddleName }}</td>
       </tr>
-
       <tr>
-        <td><b>Sex</b></td>
+        <td class="no-wrap"><b>Sex</b></td>
         <td>{{ person.Sex }}</td>
-        <td><b>Age</b></td>
+        <td class="no-wrap"><b>Age</b></td>
         <td>{{ person.Age }}{{ person.Year }}</td>
-        <td><b>ID</b></td>
+        <td class="no-wrap"><b>ID</b></td>
         <td>{{ person.ID }}</td>
-        <td><b>Roll Number</b></td>
+        <td class="no-wrap"><b>Roll Number</b></td>
         <td>{{ person.RollNum }}</td>
       </tr>
 
       <tr>
-        <td><b>Percentage</b></td>
+        <td class="no-wrap"><b>Percentage</b></td>
         <td>{{ returnPercentage(person.Blood) }}</td>
-        <td><b>Tribe</b></td>
+        <td class="no-wrap"><b>Tribe</b></td>
         <td>{{ person.Tribe }}</td>
-        <td><b>Relationship</b></td>
+        <td class="no-wrap"><b>Relationship</b></td>
         <td>By {{ person.Relationship }}</td>
-        <td><b>Page Number</b></td>
+        <td class="no-wrap"><b>Page Number</b></td>
         <td>{{ person.Page }}</td>
       </tr>
+      @switch (person.Tribe) {
+        @case ("Choctaw") {
+          <tr>
+            <td class="no-wrap"><b>Website</b></td>
+            <td><a href="https://www.choctawnation.com/about/tribal-membership/new-membership-application/">Choctaw Nation</a></td>
+            <td class="no-wrap"><b>Phone</b></td>
+            <td class="no-wrap"><a href="tel:+1-800-522-6170">800-522-6170</a></td>
+          </tr>
+          <tr>
+            <td class="no-wrap"><b>Email</b></td>
+            <td><a href="mailto:membership@choctawnation.com">membership@choctawnation.com</a></td>
+          </tr>
+        }
+        @case ("Chickasaw") {
+          <tr>
+            <td class="no-wrap"><b>Website</b></td>
+            <td><a href="https://www.chickasaw.net/Our-Nation/Government/Tribal-Government-Services/Chickasaw-Citizenship.aspx">Chickasaw Nation</a></td>
+            <td class="no-wrap"><b>Phone</b></td>
+            <td class="no-wrap"><a href="tel:+1-580-622-2111">580-622-2111</a></td>
+          </tr>
+          <tr>
+            <td class="no-wrap"><b>Email</b></td>
+            <td><a href="mailto:CitizenSupport@Chickasaw.net">citizensupport@Chickasaw.net</a></td>
+          </tr>
+        }
+        @case ("Cherokee") {
+          <tr>
+            <td class="no-wrap"><b>Website</b></td>
+            <td><a href="https://www.cherokee.gov/departments/tribal-registration/">Cherokee Nation</a></td>
+            <td class="no-wrap"><b>Phone</b></td>
+            <td class="no-wrap"><a href="tel:+1-918-453-5000">918-453-5000</a></td>
+          </tr>
+          <tr>
+            <td class="no-wrap"><b>Email</b></td>
+            <td><a href="mailto:support-gadugiportal@cherokee.org">support-gadugiportal@cherokee.org</a></td>
+          </tr>
+        }
+        @case ("Creek") {
+          <tr>
+            <td class="no-wrap"><b>Website</b></td>
+            <td><a href="https://www.muscogeenation.com/citizenship/citizenship-forms/">Creek Nation</a></td>
+            <td class="no-wrap"><b>Phone</b></td>
+            <td class="no-wrap"><a href="tel:+1-918-732-7600">918-732-7600</a></td>
+          </tr>
+          <tr>
+            <td class="no-wrap"><b>Email</b></td>
+            <td><a href="mailto:NationAndCommerce@MuscogeeNation.com">NationAndCommerce@MuscogeeNation.com</a></td>
+          </tr>
+        }
+        @case ("Seminole") {
+          <tr>
+            <td class="no-wrap"><b>Website</b></td>
+            <td><a href="https://www.sno-nsn.org/getpage.php?name=Tribal_Enrollment">Seminole Nation</a></td>
+            <td class="no-wrap"><b>Phone</b></td>
+            <td class="no-wrap"><a href="tel:+1-405-257-7200">405-257-7200</a></td>
+          </tr>
+          <tr>
+            <td class="no-wrap"><b>Email</b></td>
+            <td><a href="mailto:gcsecretary@sno-nsn.gov">gcsecretary@sno-nsn.gov</a></td>
+          </tr>
+        }
+        @case ("Catawba") {
+          <tr>
+            <td class="no-wrap"><b>Website</b></td>
+            <td><a href="https://www.catawba.com/enrollment">Catawba Nation</a></td>
+            <td class="no-wrap"><b>Phone</b></td>
+            <td class="no-wrap"><a href="tel:+1-803-366-4792">803-366-4792</a></td>
+          </tr>
+          <tr>
+            <td class="no-wrap"><b>Email</b></td>
+            <td><a href="mailto:info@catawba.com">info@catawba.com</a></td>
+          </tr>
+        }
+        @case ("GuionMiller") {
+          <tr>
+            <td class="no-wrap"><b>Website</b></td>
+            <td><a href="https://www.cherokee.gov/departments/tribal-registration/">Cherokee</a></td>
+            <td class="no-wrap"><b>Phone</b></td>
+            <td class="no-wrap"><a href="tel:1-918-453-5000">918-453-5000</a></td>
+          </tr>
+          <tr>
+            <td class="no-wrap"><b>Email</b></td>
+            <td><a href="mailto:support-gadugiportal@cherokee.org">support-gadugiportal@cherokee.org</a></td>
+          </tr>
+        }
+        @default {}
+      }
     </tbody>
 
     <tfoot>
       <tr>
-        <td><b>Source</b></td>
-        <td>{{ person.Source }}</td>
+        <td class="no-wrap"><b>Dawes Roll Card Link</b></td>
+        <td>
+          <a [href]="person.CardLink">{{ person.RollNum }}</a>
+        </td>
       </tr>
       <tr>
-        <td><b>Link</b></td>
+        <td class="no-wrap"><b>Docket Link</b></td>
         <td>
-          <a [href]="person.DocketLink">Roll Number: {{ person.RollNum }}</a>
+          <a [href]="person.DocketLink"> Docket </a>
         </td>
       </tr>
     </tfoot>
   </table>
 
   <div>
+    <section><b>Source: </b>{{ person.Source }}</section>
+  </div>
+  <div>
     <section><b>Card</b></section>
     <section>
-      <img
-        [src]="person.CardLink"
-      />
+      <img [src]="person.CardImageLink" alt="Dawes Roll Card" />
+    </section>
+  </div>
+  <div>
+    <section><b>Docket</b></section>
+    <section>
+      <img [src]="person.DocketImageLink" alt="Dawes Docket" />
     </section>
   </div>
 
 </ng-container>
+
+<ng-template #noRecord>
+  @if (isLoading) {
+    <p>Loading record details...</p>
+  } @else if (hasError) {
+    <p>Failed to load record details. Check the notification or try navigating again.</p>
+  } @else {
+    <p>No record found.</p>
+  }
+</ng-template>
 
 <p-button
   pRipple

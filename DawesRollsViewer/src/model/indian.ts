@@ -10,4 +10,5 @@ export class Indian {
         Year?: string;
         Sex!: string;
         Source!: string;
+        TribeRelationship!: string;
 }

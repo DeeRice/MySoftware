@@ -1,55 +1,73 @@
-import { AfterViewInit, DestroyRef, inject, OnInit,
-         Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import {
+  AfterViewInit,
+  DestroyRef,
+  inject,
+  OnInit,
+  Component,
+  ViewChild,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEvent } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { Indian } from '../../../../model/indian';
+import { ConfirmationService, MessageService, MenuItem } from 'primeng/api';
+import { DialogModule } from 'primeng/dialog';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { ToastModule } from 'primeng/toast';
+import { DawesRollIndian } from '../../../../model/dawes-roll-indian';
 import { AppService } from '../../../../service/app.service';
 import { IndianDataService } from '../../../../service/indian-data-service';
-import { RouterLink,Router, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { PaginatorModule } from 'primeng/paginator';
+import { RouterLink, Router, RouterLinkActive } from '@angular/router';
 import { ContextMenuModule } from 'primeng/contextmenu';
-import { MenuItem } from 'primeng/api';
-import { ExcelDataService } from "../../../../service/excel-data.service";
-import { Observable, map } from 'rxjs';
-import { DawesRollIndian } from '../../../../model/dawes-roll-indian';
+import { ExcelDataService } from '../../../../service/excel-data.service';
+import { Observable, catchError, distinctUntilChanged, filter, finalize, map, of, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { distinctUntilChanged, filter } from 'rxjs';
 
 @Component({
-    selector: 'app-creek',
-    standalone: true,
-    imports: [TableModule, InputTextModule, CommonModule, ContextMenuModule, RouterLink,
-      RouterLinkActive],
-    providers: [IndianDataService, MessageService, ConfirmationService, ExcelDataService],
-    templateUrl: './creek.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./creek.component.scss']
+  selector: 'app-creek',
+  standalone: true,
+  imports: [
+    TableModule,
+    InputTextModule,
+    CommonModule,
+    ContextMenuModule,
+    RouterLink,
+    RouterLinkActive,
+    DialogModule,
+    ProgressSpinnerModule,
+    ToastModule
+  ],
+  providers: [IndianDataService, MessageService, ConfirmationService, ExcelDataService],
+  templateUrl: './creek.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./creek.component.scss']
 })
 export class CreekComponent implements OnInit, AfterViewInit {
   public indian?: DawesRollIndian;
   public listofIndians$?: Observable<DawesRollIndian[]>;
+  public isLoading = false;
+  public hasError = false;
   public _appService?: AppService;
   public _indianDataService?: IndianDataService;
   public _confirmationService?: ConfirmationService;
   public messageHeader?: string;
   public _messageService?: MessageService;
-  public _excelDataService?:ExcelDataService;
+  public _excelDataService?: ExcelDataService;
   lastTableLazyLoadEvent!: TableLazyLoadEvent;
   public _router: any;
   public _routerLink: any;
-  public textInput:string ="";
-  public filterInput:string ="";
+  public textInput = '';
+  public filterInput = '';
   private destroyRef = inject(DestroyRef);
   private pendingFilter?: { input: string; selector: string };
   first = 0;
   rows = 5;
-  public isStricken:Boolean = true;
+  public isStricken: Boolean = true;
   contextMenuItems: MenuItem[] | undefined;
   options?: ExportCSVOptions = {
     allValues: true
   };
+
   private _creekTable?: Table;
   @ViewChild('creek')
   set creekTable(table: Table | undefined) {
@@ -62,11 +80,15 @@ export class CreekComponent implements OnInit, AfterViewInit {
   get creekTable(): Table | undefined {
     return this._creekTable;
   }
-  constructor(private router: Router, 
-    appService?: AppService, indianDataService?: IndianDataService, messageService?: MessageService,
-    confirmationService?: ConfirmationService, excelDataService?:ExcelDataService
 
-  ){
+  constructor(
+    private router: Router,
+    appService?: AppService,
+    indianDataService?: IndianDataService,
+    messageService?: MessageService,
+    confirmationService?: ConfirmationService,
+    excelDataService?: ExcelDataService
+  ) {
     this._appService = appService;
     this._indianDataService = indianDataService;
     this._messageService = messageService;
@@ -76,30 +98,31 @@ export class CreekComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-      this._appService?.creekInputBehaviorSubject
-        .pipe(
-          filter((x): x is object[] => Array.isArray(x) && x.length >= 2),
-          distinctUntilChanged((prev, curr) => prev[0] === curr[0] && prev[1] === curr[1]),
-          takeUntilDestroyed(this.destroyRef)
-        ).subscribe((x) => {
-          const input = (x[0] as unknown as string) ?? '';
-          const selector = (x[1] as unknown as string) ?? 'contains';
-          this.applyGlobalFilter(input, selector);
-        });
+    this._appService?.creekInputBehaviorSubject
+      .pipe(
+        filter((x): x is object[] => Array.isArray(x) && x.length >= 2),
+        distinctUntilChanged((prev, curr) => prev[0] === curr[0] && prev[1] === curr[1]),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((x) => {
+        const input = (x[0] as unknown as string) ?? '';
+        const selector = (x[1] as unknown as string) ?? 'contains';
+        this.applyGlobalFilter(input, selector);
+      });
+  }
+
+  private applyGlobalFilter(input: string, selector: string): void {
+    if (!this.creekTable) {
+      this.pendingFilter = { input, selector };
+      return;
     }
-  
-    private applyGlobalFilter(input: string, selector: string): void {
-      if (!this.creekTable) {
-        this.pendingFilter = { input, selector };
-        return;
-      }
-  
-      if (input.trim().length === 0) {
-        this.creekTable.clear();
-      } else {
-        this.creekTable.filterGlobal(input, selector);
-      }
+
+    if (input.trim().length === 0) {
+      this.creekTable.clear();
+    } else {
+      this.creekTable.filterGlobal(input, selector);
     }
+  }
 
   getRowClass(lastName: string) {
     if (lastName === 'Stricken from roll') {
@@ -109,125 +132,157 @@ export class CreekComponent implements OnInit, AfterViewInit {
     }
   }
 
-
-  
   pageChange(event: any) {
     this.first = event.first;
     this.rows = event.rows;
+  }
 
-}
-
- returnPercentage(bloodPercentage: string): string {
-    if(bloodPercentage == "full"){
-      return "100%";
+  returnPercentage(bloodPercentage: string): string {
+    if (bloodPercentage == 'full') {
+      return '100%';
+    } else {
+      return this.calculateBloodPercentage(bloodPercentage);
     }
-    else {
-       return this.calculateBloodPercentage(bloodPercentage);
-    }
- }
- 
- calculateBloodPercentage(bloodPercentage: string): string {
-        let numberOfCharacters = bloodPercentage.length;
-        switch(numberOfCharacters){
-          case 3: return this.processThreeCharacterBloodPercentage(bloodPercentage);
-          case 4: return this.processFourCharacterBloodPercentage(bloodPercentage);
-          default: return "";
-        }
- }
+  }
 
- processThreeCharacterBloodPercentage(bloodPercentage: string): string {
-     let bloodpercentAsCharacterArray = bloodPercentage.split('');
-     let result = parseInt(bloodpercentAsCharacterArray[0]) / parseInt(bloodpercentAsCharacterArray[2]);
-     result = result * 100;
-     if(Number.isNaN(result)){
-       return "N/A";
-     }
-     else {
+  calculateBloodPercentage(bloodPercentage: string): string {
+    const numberOfCharacters = bloodPercentage?.length ?? 0;
+    switch (numberOfCharacters) {
+      case 3:
+        return this.processThreeCharacterBloodPercentage(bloodPercentage);
+      case 4:
+        return this.processFourCharacterBloodPercentage(bloodPercentage);
+      default:
+        return '';
+    }
+  }
+
+  processThreeCharacterBloodPercentage(bloodPercentage: string): string {
+    const bloodpercentAsCharacterArray = bloodPercentage.split('');
+    let result = parseInt(bloodpercentAsCharacterArray[0]) / parseInt(bloodpercentAsCharacterArray[2]);
+    result = result * 100;
+    if (Number.isNaN(result)) {
+      return 'N/A';
+    } else {
       return `${result.toString()}%`;
-     }
-    
- }
- 
- processFourCharacterBloodPercentage(bloodPercentage: string): string {
-     let bloodpercentAsCharacterArray = bloodPercentage.split('');
-     let argOne = parseInt(bloodpercentAsCharacterArray[0]); 
-     let argTwo = parseInt(bloodPercentage.substring(2, 3).toString());
-     let result = argOne / argTwo;
-     result = result * 100;
-     if(Number.isNaN(result)){
-      return "N/A";
     }
-    else {
-     return `${result.toString()}%`;
-    }
- }
+  }
 
- ngOnInit(): void {
-  this.contextMenuItems = [
-    {
-      label: 'CopyToExcel',
-      icon: 'pi pi-copy',
-      command: () => {
-        this.creekTable?.exportCSV(this.options);
+  processFourCharacterBloodPercentage(bloodPercentage: string): string {
+    const bloodpercentAsCharacterArray = bloodPercentage.split('');
+    const argOne = parseInt(bloodpercentAsCharacterArray[0]);
+    const argTwo = parseInt(bloodPercentage.substring(2, 3).toString());
+    const result = argOne / argTwo;
+    const pct = result * 100;
+    if (Number.isNaN(pct)) {
+      return 'N/A';
+    } else {
+      return `${pct.toString()}%`;
+    }
+  }
+
+  ngOnInit(): void {
+    this.contextMenuItems = [
+      {
+        label: 'CopyToExcel',
+        icon: 'pi pi-copy',
+        command: () => {
+          this.creekTable?.exportCSV(this.options);
+        }
       }
+    ];
+
+    this.loadCreekIndians();
+  }
+
+  public loadCreekIndians(): void {
+    this.isLoading = true;
+    this.hasError = false;
+
+    const source$ = this._indianDataService?.getAllCreekIndians();
+    if (!source$) {
+      this.isLoading = false;
+      this.hasError = true;
+      this.listofIndians$ = of([]);
+      this._messageService?.add({
+        severity: 'error',
+        summary: 'Service Unavailable',
+        detail: 'Could not initialize the Creek data request.'
+      });
+      return;
     }
-  ];
 
-  this.listofIndians$ = this._indianDataService?.getAllCreekIndians()?.pipe(
-    map((data: DawesRollIndian[]) => {
-      if (Array.isArray(data)) return data as DawesRollIndian[];
-      if (typeof data === 'string') return JSON.parse(data) as DawesRollIndian[];
-      return [];
-    })
-  );
-};
-
-
+    this.listofIndians$ = source$.pipe(
+      map((data: DawesRollIndian[] | string) => {
+        if (Array.isArray(data)) return data as DawesRollIndian[];
+        if (typeof data === 'string') return JSON.parse(data) as DawesRollIndian[];
+        return [];
+      }),
+      tap((rows) => {
+        if (rows.length === 0) {
+          this._messageService?.add({
+            severity: 'warn',
+            summary: 'No Records',
+            detail: 'The API returned 0 Creek records.'
+          });
+        }
+      }),
+      catchError((err) => {
+        console.error('Failed to load Creek Indians:', err);
+        this.hasError = true;
+        this._messageService?.add({
+          severity: 'error',
+          summary: 'API Failed',
+          detail: 'Unable to load Creek records. Please try again.'
+        });
+        return of([]);
+      }),
+      finalize(() => {
+        this.isLoading = false;
+      })
+    );
+  }
 
   onMyPage(event: TablePageEvent) {
     this.first = event.first;
     this.rows = event.rows;
-}
+  }
 
   public async refreshDataGrid(event: TableLazyLoadEvent) {
     this.lastTableLazyLoadEvent = event;
-    this.listofIndians$ = this._indianDataService?.getAllCreekIndians();
-      const substring = "the job";
-      const substringTwo = "the notification";
-      if (this.listofIndians$ === undefined || this.listofIndians$ === null) {
-        this.messageHeader = "Error Occured!";
-        let message: string = "No Data";
-        this.confirm(message);
-      }
+    this.loadCreekIndians();
   }
-  
+
   confirm(messageToShow: string) {
     this._confirmationService?.confirm({
       header: this.messageHeader,
       message: messageToShow,
-      accept: () => {
-        //Actual logic to perform a confirmation
-       
-      }
+      accept: () => {}
     });
   }
-  
-  
+
   setMessageHeader(header: string) {
     switch (header) {
-      case "NotSet": this.messageHeader = ""; break;
-      case "FollowUpWithEmail": this.messageHeader = "Follow Up With Email Today!"; break;
-      case "FollowUpWithPhoneCall": this.messageHeader = "Follow Up With Phone Call Today!"; break;
-      case "InterviewIsScheduled": this.messageHeader = "You Have An Interview Today!"; break;
-      default: break;
+      case 'NotSet':
+        this.messageHeader = '';
+        break;
+      case 'FollowUpWithEmail':
+        this.messageHeader = 'Follow Up With Email Today!';
+        break;
+      case 'FollowUpWithPhoneCall':
+        this.messageHeader = 'Follow Up With Phone Call Today!';
+        break;
+      case 'InterviewIsScheduled':
+        this.messageHeader = 'You Have An Interview Today!';
+        break;
+      default:
+        break;
     }
   }
-  
-  goToDetailPage(id: string, tribe: string) {
+
+  goToDetailPage(id: string, tribe: string, tribeRelationship: string) {
     this.router.navigate(['/app-indian-details', id], {
-      queryParams: { tribe }
+      queryParams: { tribeRelationship, tribe }
     });
   }
-
-
 }

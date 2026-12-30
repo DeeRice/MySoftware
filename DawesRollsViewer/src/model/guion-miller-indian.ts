@@ -14,4 +14,5 @@ export class GuionMillerIndian {
         Source!: string;
         RollLink?: string;
         CensusLink?:string;
+        TribeRelationship!: string;
 }

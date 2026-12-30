@@ -41,6 +41,9 @@ namespace DawesRollViewerAPI.ViewModel
         [BindProperty(BinderType = typeof(Nullable), Name = "Source", SupportsGet = true)]
         public string? Source { get; set; }
 
+        [BindProperty(BinderType = typeof(Nullable), Name = "TribeRelationship", SupportsGet = true)]
+        public string? TribeRelationship { get; set; }
+
     }
 
     public class DawesRollIndianViewModel : IndianViewModel
@@ -64,9 +67,12 @@ namespace DawesRollViewerAPI.ViewModel
 
         [BindProperty(BinderType = typeof(Nullable), Name = "DocketLink", SupportsGet = true)]
         public string? DocketLink { get; set; }
+        
+        [BindProperty(BinderType = typeof(Nullable), Name = "CardImageLink", SupportsGet = true)]
+        public string? CardImageLink { get; set; }
 
-        [BindProperty(BinderType = typeof(Nullable), Name = "TribeRelationship", SupportsGet = true)]
-        public string? TribeRelationship { get; set; }
+        [BindProperty(BinderType = typeof(Nullable), Name = "DocketImageLink", SupportsGet = true)]
+        public string? DocketImageLink { get; set; }
 
     }
 

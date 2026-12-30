@@ -1,35 +1,62 @@
-import { AfterViewInit, DestroyRef, inject, OnInit,
-         Component, ElementRef, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import {
+  AfterViewInit,
+  DestroyRef,
+  inject,
+  OnInit,
+  Component,
+  ViewChild,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ExportCSVOptions, Table, TableLazyLoadEvent, TableModule, TablePageEvent } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { InputTextModule } from 'primeng/inputtext';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService, MenuItem } from 'primeng/api';
+import { DialogModule } from 'primeng/dialog';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { ToastModule } from 'primeng/toast';
 import { Indian } from '../../../../model/indian';
 import { AppService } from '../../../../service/app.service';
 import { IndianDataService } from '../../../../service/indian-data-service';
-import { RouterLink,Router, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { PaginatorModule } from 'primeng/paginator';
+import { RouterLink, Router, RouterLinkActive } from '@angular/router';
 import { ContextMenuModule } from 'primeng/contextmenu';
-import { MenuItem } from 'primeng/api';
-import { ExcelDataService } from "../../../../service/excel-data.service";
-import { Observable, map, shareReplay } from 'rxjs';
+import { ExcelDataService } from '../../../../service/excel-data.service';
+import {
+  Observable,
+  catchError,
+  distinctUntilChanged,
+  filter,
+  finalize,
+  map,
+  of,
+  shareReplay,
+  tap
+} from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { distinctUntilChanged, filter } from 'rxjs';
-
 
 @Component({
-    selector: 'app-all',
-    standalone: true,
-    imports: [TableModule, InputTextModule, CommonModule, ContextMenuModule, RouterLink,
-      RouterLinkActive],
-    providers: [IndianDataService, MessageService, ConfirmationService, ExcelDataService],
-    templateUrl: './all.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./all.component.scss']
+  selector: 'app-all',
+  standalone: true,
+  imports: [
+    TableModule,
+    InputTextModule,
+    CommonModule,
+    ContextMenuModule,
+    RouterLink,
+    RouterLinkActive,
+    DialogModule,
+    ProgressSpinnerModule,
+    ToastModule
+  ],
+  providers: [IndianDataService, MessageService, ConfirmationService, ExcelDataService],
+  templateUrl: './all.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./all.component.scss']
 })
 export class AllComponent implements OnInit, AfterViewInit {
   public indian?: Indian;
   public listofIndians$?: Observable<Indian[]>;
+  public isLoading = false;
+  public hasError = false;
   public _appService?: AppService;
   public _indianDataService?: IndianDataService;
   public _confirmationService?: ConfirmationService;
@@ -38,11 +65,11 @@ export class AllComponent implements OnInit, AfterViewInit {
   lastTableLazyLoadEvent!: TableLazyLoadEvent;
   public _router: any;
   public _routerLink: any;
-  public textInput:string ="";
-  public filterInput:string ="";
+  public textInput = '';
+  public filterInput = '';
   first = 0;
   rows = 5;
-  public isStricken:Boolean = true;
+  public isStricken: Boolean = true;
   contextMenuItems: MenuItem[] | undefined;
   options?: ExportCSVOptions = {
     allValues: true
@@ -63,6 +90,20 @@ export class AllComponent implements OnInit, AfterViewInit {
     return this._allTable;
   }
 
+  constructor(
+    private router: Router,
+    appService?: AppService,
+    indianDataService?: IndianDataService,
+    messageService?: MessageService,
+    confirmationService?: ConfirmationService
+  ) {
+    this._appService = appService;
+    this._indianDataService = indianDataService;
+    this._messageService = messageService;
+    this._confirmationService = confirmationService;
+    this._router = router;
+  }
+
   ngAfterViewInit(): void {
     this._appService?.allInputBehaviorSubject
       .pipe(
@@ -77,31 +118,20 @@ export class AllComponent implements OnInit, AfterViewInit {
       });
   }
 
-private applyGlobalFilter(input: string, selector: string): void {
-  if (!this.allTable) {
-    this.pendingFilter = { input, selector };
-    return;
-  }
+  private applyGlobalFilter(input: string, selector: string): void {
+    if (!this.allTable) {
+      this.pendingFilter = { input, selector };
+      return;
+    }
 
-  const trimmed = input.trim();
-  const matchMode = selector && selector !== 'all' ? selector : 'contains';
+    const trimmed = input.trim();
+    const matchMode = selector && selector !== 'all' ? selector : 'contains';
 
-  if (trimmed.length === 0) {
-    this.allTable.filterGlobal('', matchMode);
-  } else {
-    this.allTable.filterGlobal(trimmed, matchMode);
-  }
-}
-  constructor(private router: Router,  
-    appService?: AppService, indianDataService?: IndianDataService, messageService?: MessageService,
-    confirmationService?: ConfirmationService,
-
-  ){
-    this._appService = appService;
-    this._indianDataService = indianDataService;
-    this._messageService = messageService;
-    this._confirmationService = confirmationService;
-    this._router = router;
+    if (trimmed.length === 0) {
+      this.allTable.filterGlobal('', matchMode);
+    } else {
+      this.allTable.filterGlobal(trimmed, matchMode);
+    }
   }
 
   getRowClass(lastName: string) {
@@ -112,129 +142,133 @@ private applyGlobalFilter(input: string, selector: string): void {
     }
   }
 
-
-  
   pageChange(event: any) {
     this.first = event.first;
     this.rows = event.rows;
+  }
 
-}
-
- returnPercentage(bloodPercentage: string): string {
-    if(bloodPercentage == "full"){
-      return "100%";
+  returnPercentage(bloodPercentage: string): string {
+    if (bloodPercentage == 'full') {
+      return '100%';
+    } else {
+      return this.calculateBloodPercentage(bloodPercentage);
     }
-    else {
-       return this.calculateBloodPercentage(bloodPercentage);
-    }
- }
- 
- calculateBloodPercentage(bloodPercentage: string): string {
-        let numberOfCharacters = bloodPercentage.length;
-        switch(numberOfCharacters){
-          case 3: return this.processThreeCharacterBloodPercentage(bloodPercentage);
-          case 4: return this.processFourCharacterBloodPercentage(bloodPercentage);
-          default: return "";
-        }
- }
+  }
 
- processThreeCharacterBloodPercentage(bloodPercentage: string): string {
-     let bloodpercentAsCharacterArray = bloodPercentage.split('');
-     let result = parseInt(bloodpercentAsCharacterArray[0]) / parseInt(bloodpercentAsCharacterArray[2]);
-     result = result * 100;
-     if(Number.isNaN(result)){
-       return "N/A";
-     }
-     else {
+  calculateBloodPercentage(bloodPercentage: string): string {
+    const numberOfCharacters = bloodPercentage.length;
+    switch (numberOfCharacters) {
+      case 3:
+        return this.processThreeCharacterBloodPercentage(bloodPercentage);
+      case 4:
+        return this.processFourCharacterBloodPercentage(bloodPercentage);
+      default:
+        return '';
+    }
+  }
+
+  processThreeCharacterBloodPercentage(bloodPercentage: string): string {
+    const bloodpercentAsCharacterArray = bloodPercentage.split('');
+    let result = parseInt(bloodpercentAsCharacterArray[0]) / parseInt(bloodpercentAsCharacterArray[2]);
+    result = result * 100;
+    if (Number.isNaN(result)) {
+      return 'N/A';
+    } else {
       return `${result.toString()}%`;
-     }
-    
- }
- 
- processFourCharacterBloodPercentage(bloodPercentage: string): string {
-     let bloodpercentAsCharacterArray = bloodPercentage.split('');
-     let argOne = parseInt(bloodpercentAsCharacterArray[0]); 
-     let argTwo = parseInt(bloodPercentage.substring(2, 3).toString());
-     let result = argOne / argTwo;
-     result = result * 100;
-     if(Number.isNaN(result)){
-      return "N/A";
     }
-    else {
-     return `${result.toString()}%`;
+  }
+
+  processFourCharacterBloodPercentage(bloodPercentage: string): string {
+    const bloodpercentAsCharacterArray = bloodPercentage.split('');
+    const argOne = parseInt(bloodpercentAsCharacterArray[0]);
+    const argTwo = parseInt(bloodPercentage.substring(2, 3).toString());
+    const result = argOne / argTwo;
+    const pct = result * 100;
+    if (Number.isNaN(pct)) {
+      return 'N/A';
+    } else {
+      return `${pct.toString()}%`;
     }
- }
+  }
 
-private normalizeIndians(data: Indian[] | string | null | undefined): Indian[] {
-  if (Array.isArray(data)) return data;
-  if (typeof data === 'string') return JSON.parse(data) as Indian[];
-  return [];
-}
+  private normalizeIndians(data: Indian[] | string | null | undefined): Indian[] {
+    if (Array.isArray(data)) return data;
+    if (typeof data === 'string') return JSON.parse(data) as Indian[];
+    return [];
+  }
 
- ngOnInit(): void {
-  this.contextMenuItems = [
-    {
-      label: 'CopyToExcel',
-      icon: 'pi pi-copy',
-      command: () => {
-        this.allTable?.exportCSV(this.options);
+  ngOnInit(): void {
+    this.contextMenuItems = [
+      {
+        label: 'CopyToExcel',
+        icon: 'pi pi-copy',
+        command: () => {
+          this.allTable?.exportCSV(this.options);
+        }
       }
+    ];
+
+    this.loadAllIndians();
+  }
+
+  public loadAllIndians(): void {
+    this.isLoading = true;
+    this.hasError = false;
+
+    const source$ = this._indianDataService?.getAllIndians();
+    if (!source$) {
+      this.isLoading = false;
+      this.hasError = true;
+      this.listofIndians$ = of([]);
+      this._messageService?.add({
+        severity: 'error',
+        summary: 'Service Unavailable',
+        detail: 'Could not initialize the All records request.'
+      });
+      return;
     }
-  ];
 
-this.listofIndians$ = this._indianDataService?.getAllIndians()?.pipe(
-  map((data) => this.normalizeIndians(data as Indian[] | string)),
-  shareReplay({ bufferSize: 1, refCount: true })
-);
-
-};
-
+    this.listofIndians$ = source$.pipe(
+      map((data) => this.normalizeIndians(data as Indian[] | string)),
+      tap((rows) => {
+        if (rows.length === 0) {
+          this._messageService?.add({
+            severity: 'warn',
+            summary: 'No Records',
+            detail: 'The API returned 0 records.'
+          });
+        }
+      }),
+      catchError((err) => {
+        console.error('Failed to load All Indians:', err);
+        this.hasError = true;
+        this._messageService?.add({
+          severity: 'error',
+          summary: 'API Failed',
+          detail: 'Unable to load records. Please try again.'
+        });
+        return of([]);
+      }),
+      finalize(() => {
+        this.isLoading = false;
+      }),
+      shareReplay({ bufferSize: 1, refCount: true })
+    );
+  }
 
   onMyPage(event: TablePageEvent) {
     this.first = event.first;
     this.rows = event.rows;
+  }
 
-}
   public async refreshDataGrid(event: TableLazyLoadEvent) {
     this.lastTableLazyLoadEvent = event;
-    this.listofIndians$ = this._indianDataService?.getAllIndians();
-      const substring = "the job";
-      const substringTwo = "the notification";
-      if (this.listofIndians$ === undefined || this.listofIndians$ === null) {
-        this.messageHeader = "Error Occured!";
-        let message: string = "No Data";
-        this.confirm(message);
-      }
+    this.loadAllIndians();
   }
-  
-  confirm(messageToShow: string) {
-    this._confirmationService?.confirm({
-      header: this.messageHeader,
-      message: messageToShow,
-      accept: () => {
-        //Actual logic to perform a confirmation
-       
-      }
-    });
-  }
-  
-  
-  setMessageHeader(header: string) {
-    switch (header) {
-      case "NotSet": this.messageHeader = ""; break;
-      case "FollowUpWithEmail": this.messageHeader = "Follow Up With Email Today!"; break;
-      case "FollowUpWithPhoneCall": this.messageHeader = "Follow Up With Phone Call Today!"; break;
-      case "InterviewIsScheduled": this.messageHeader = "You Have An Interview Today!"; break;
-      default: break;
-    }
-  }
-  
-  goToDetailPage(id: string, tribe: string) {
+ 
+  goToDetailPage(id: string, tribe: string, tribeRelationship: string) {
     this.router.navigate(['/app-indian-details', id], {
-      queryParams: { tribe }
+      queryParams: { tribeRelationship, tribe }
     });
   }
-
-
-
 }

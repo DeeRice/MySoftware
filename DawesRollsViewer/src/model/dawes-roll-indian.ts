@@ -14,8 +14,10 @@ export class DawesRollIndian {
     RollNum!: Number;
     Source!: string;
     Decision?: string;
-    DocketLink?: string;
     CardLink?: string;
+    CardImageLink?:string;
+    DocketLink?: string;
+    DocketImageLink?: string;
     TribeRelationship!: string;
 }
 

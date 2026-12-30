@@ -25,57 +25,67 @@ namespace DawesRollViewerAPI.Repository
                 var creek = _appDbContext.Creek.Select(x => new Indian
                 {
                     ID = x.ID,
+                    Page = x.Page,
                     Tribe = x.Tribe,
                     LastName = x.LastName,
                     FirstName = x.FirstName,
                     MiddleName = x.MiddleName,
                     Age = x.Age,
                     Year = x.Year,
-                    Source = x.Source
+                    Source = x.Source,
+                    TribeRelationship = x.TribeRelationship
                 });
                 var cherokee = _appDbContext.Cherokee.Select(x => new Indian
                 {
                     ID = x.ID,
+                    Page = x.Page,
                     Tribe = x.Tribe,
                     LastName = x.LastName,
                     FirstName = x.FirstName,
                     MiddleName = x.MiddleName,
                     Age = x.Age,
                     Year = x.Year,
-                    Source = x.Source
+                    Source = x.Source,
+                    TribeRelationship = x.TribeRelationship
                 });
                 var choctaw = _appDbContext.Choctaw.Select(x => new Indian
                 {
                     ID = x.ID,
+                    Page = x.Page,
                     Tribe = x.Tribe,
                     LastName = x.LastName,
                     FirstName = x.FirstName,
                     MiddleName = x.MiddleName,
                     Age = x.Age,
                     Year = x.Year,
-                    Source = x.Source
+                    Source = x.Source,
+                    TribeRelationship = x.TribeRelationship
                 });
                 var chickasaw = _appDbContext.Chickasaw.Select(x => new Indian
                 {
                     ID = x.ID,
+                    Page = x.Page,
                     Tribe = x.Tribe,
                     LastName = x.LastName,
                     FirstName = x.FirstName,
                     MiddleName = x.MiddleName,
                     Age = x.Age,
                     Year = x.Year,
-                    Source = x.Source
+                    Source = x.Source,
+                    TribeRelationship = x.TribeRelationship
                 });
                 var seminole = _appDbContext.Seminole.Select(x => new Indian
                 {
                     ID = x.ID,
+                    Page = x.Page,
                     Tribe = x.Tribe,
                     LastName = x.LastName,
                     FirstName = x.FirstName,
                     MiddleName = x.MiddleName,
                     Age = x.Age,
                     Year = x.Year,
-                    Source = x.Source
+                    Source = x.Source,
+                    TribeRelationship = x.TribeRelationship
                 });
                 var catawba = _appDbContext.Catawba.Select(x => new Indian
                 {
@@ -91,13 +101,15 @@ namespace DawesRollViewerAPI.Repository
                 var guionMiller = _appDbContext.GuionMiller.Select(x => new Indian
                 {
                     ID = x.ID,
+                    Page = x.Page,
                     Tribe = x.Tribe,
                     LastName = x.LastName,
                     FirstName = x.FirstName,
                     MiddleName = x.MiddleName,
                     Age = x.Age,
                     Year = x.Year,
-                    Source = x.Source
+                    Source = x.Source,
+                    TribeRelationship = x.TribeRelationship
                 });
                 return await creek
                     ?.Concat(cherokee)
@@ -105,7 +117,8 @@ namespace DawesRollViewerAPI.Repository
                     ?.Concat(chickasaw)
                     ?.Concat(seminole)
                     ?.Concat(catawba)
-                    ?.Concat(guionMiller).Where(x => x.ID == IndianID && x.Tribe == TribeRelationship)
+                    ?.Concat(guionMiller)
+                    ?.Where(x => x.ID == IndianID && x.TribeRelationship == TribeRelationship)
                     ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
@@ -119,7 +132,8 @@ namespace DawesRollViewerAPI.Repository
             try
             {
                 return await _appDbContext.Cherokee
-                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
+                    ?.Where(e => e.ID == IndianID && e.TribeRelationship == TribeRelationship)
+                    ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -132,7 +146,8 @@ namespace DawesRollViewerAPI.Repository
             try
             {
                 return await _appDbContext.Choctaw
-                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
+                    ?.Where(e => e.ID == IndianID && e.TribeRelationship == TribeRelationship)
+                    ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -145,7 +160,8 @@ namespace DawesRollViewerAPI.Repository
             try
             {
                 return await _appDbContext.Chickasaw
-                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
+                      ?.Where(e => e.ID == IndianID && e.TribeRelationship == TribeRelationship)
+                      ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -158,7 +174,8 @@ namespace DawesRollViewerAPI.Repository
             try
             {
                 return await _appDbContext.Creek
-                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
+                    ?.Where(e => e.ID == IndianID && e.TribeRelationship == TribeRelationship)
+                    ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -171,7 +188,8 @@ namespace DawesRollViewerAPI.Repository
             try
             {
                 return await _appDbContext.Seminole
-                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
+                   ?.Where(e => e.ID == IndianID && e.TribeRelationship == TribeRelationship)
+                   ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -184,7 +202,8 @@ namespace DawesRollViewerAPI.Repository
             try
             {
                 return await _appDbContext.Catawba
-                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
+                    ?.Where(e => e.ID == IndianID && e.TribeRelationship == TribeRelationship)
+                    ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -197,7 +216,8 @@ namespace DawesRollViewerAPI.Repository
             try
             {
                 return await _appDbContext.GuionMiller
-                    .FirstOrDefaultAsync(e => e.ID == IndianID && e.Tribe == TribeRelationship);
+                    ?.Where(e => e.ID == IndianID && e.TribeRelationship == TribeRelationship)
+                    ?.FirstOrDefaultAsync();
             }
             catch (Exception ex)
             {
@@ -207,32 +227,44 @@ namespace DawesRollViewerAPI.Repository
 
         public async Task<List<Cherokee>> GetAllCherokeeIndians()
         {
-            return await _appDbContext.Cherokee.ToListAsync();
+            return await _appDbContext.Cherokee
+                            ?.OrderBy(x => x.Page).ThenBy(x => x.ID)
+                            ?.ToListAsync();
         }
 
         public async Task<List<Chickasaw>> GetAllChickasawIndians()
         {
-            return await _appDbContext.Chickasaw.ToListAsync();
+            return await _appDbContext.Chickasaw
+                            ?.OrderBy(x => x.Page).ThenBy(x => x.ID)
+                            ?.ToListAsync();
         }
 
         public async Task<List<Choctaw>> GetAllChoctawIndians()
         {
-                return await _appDbContext.Choctaw.ToListAsync(); 
+            return await _appDbContext.Choctaw
+                          ?.OrderBy(x => x.Page).ThenBy(x => x.ID)          
+                          ?.ToListAsync(); 
         }
 
         public async Task<List<Creek>> GetAllCreekIndians()
         {
-            return await _appDbContext.Creek.ToListAsync();
+            return await _appDbContext.Creek
+                          ?.OrderBy(x => x.Page).ThenBy(x => x.ID)
+                          ?.ToListAsync();
         }
 
         public async Task<List<Catawba>> GetAllCatawbaIndians()
         {
-            return await _appDbContext.Catawba.ToListAsync();
+            return await _appDbContext.Catawba
+                            ?.OrderBy(x => x.Page).ThenBy(x => x.ID)
+                            ?.ToListAsync();
         }
 
         public async Task<List<GuionMiller>> GetAllGuionMillerIndians()
         {
-            return await _appDbContext.GuionMiller.ToListAsync();
+            return await _appDbContext.GuionMiller
+                            ?.OrderBy(x => x.Page).ThenBy(x => x.ID)
+                            ?.ToListAsync();
         }
 
         public async Task<List<Indian>> GetAllIndians()
@@ -240,81 +272,110 @@ namespace DawesRollViewerAPI.Repository
             var creek = _appDbContext.Creek.Select(x => new Indian 
             { 
               ID = x.ID, 
+              Page = x.Page,
               Tribe = x.Tribe, 
               LastName = x.LastName, 
               FirstName = x.FirstName, 
               MiddleName = x.MiddleName, 
               Age= x.Age, 
               Year= x.Year, 
-              Source= x.Source 
+              Source= x.Source,
+              TribeRelationship = x.TribeRelationship
             });
             var cherokee = _appDbContext.Cherokee.Select(x => new Indian
             {
                 ID = x.ID,
+                Page = x.Page,
                 Tribe = x.Tribe,
                 LastName = x.LastName,
                 FirstName = x.FirstName,
                 MiddleName = x.MiddleName,
                 Age = x.Age,
                 Year = x.Year,
-                Source = x.Source
+                Source = x.Source,
+                TribeRelationship = x.TribeRelationship
             });
             var choctaw = _appDbContext.Choctaw.Select(x => new Indian
             {
                 ID = x.ID,
+                Page = x.Page,
                 Tribe = x.Tribe,
                 LastName = x.LastName,
                 FirstName = x.FirstName,
                 MiddleName = x.MiddleName,
                 Age = x.Age,
                 Year = x.Year,
-                Source = x.Source
+                Source = x.Source,
+                TribeRelationship = x.TribeRelationship
             });
             var chickasaw = _appDbContext.Chickasaw.Select(x => new Indian
             {
                 ID = x.ID,
+                Page = x.Page,
                 Tribe = x.Tribe,
                 LastName = x.LastName,
                 FirstName = x.FirstName,
                 MiddleName = x.MiddleName,
                 Age = x.Age,
                 Year = x.Year,
-                Source = x.Source
+                Source = x.Source,
+                TribeRelationship = x.TribeRelationship
             });
             var seminole = _appDbContext.Seminole.Select(x => new Indian
             {
                 ID = x.ID,
+                Page = x.Page,
                 Tribe = x.Tribe,
                 LastName = x.LastName,
                 FirstName = x.FirstName,
                 MiddleName = x.MiddleName,
                 Age = x.Age,
                 Year = x.Year,
-                Source = x.Source
+                Source = x.Source,
+                TribeRelationship = x.TribeRelationship
             });
             var catawba = _appDbContext.Catawba.Select(x => new Indian
             {
                 ID = x.ID,
+                Page = x.Page,
                 Tribe = x.Tribe,
                 LastName = x.LastName,
                 FirstName = x.FirstName,
                 MiddleName = x.MiddleName,
                 Age = x.Age,
                 Year = x.Year,
-                Source = x.Source
+                Source = x.Source,
+                TribeRelationship = x.TribeRelationship
+            });
+            var guionMiller = _appDbContext.GuionMiller.Select(x => new Indian
+            {
+                ID = x.ID,
+                Page = x.Page,
+                Tribe = x.Tribe,
+                LastName = x.LastName,
+                FirstName = x.FirstName,
+                MiddleName = x.MiddleName,
+                Age = x.Age,
+                Year = x.Year,
+                Source = x.Source,
+                TribeRelationship = x.TribeRelationship
             });
             return await creek
-                .Concat(cherokee)
-                .Concat(choctaw)
-                .Concat(chickasaw)
-                .Concat(seminole)
-                .Concat(catawba)
-                .ToListAsync();
+               ?.Concat(cherokee)
+               ?.Concat(choctaw)
+               ?.Concat(chickasaw)
+               ?.Concat(seminole)
+               ?.Concat(catawba)
+               ?.Concat(guionMiller)
+               ?.OrderBy(x => x.Page).ThenBy(x => x.ID)
+               ?.ToListAsync();
         }
 
         public async Task<List<Seminole>> GetAllSeminoleIndians()
         {
-            return await _appDbContext.Seminole.ToListAsync();
+            return await _appDbContext.Seminole
+                            ?.OrderBy(x => x.Page).ThenBy(x => x.ID)
+                            ?.ToListAsync();
         }
     }
 }

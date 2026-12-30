@@ -1,6 +1,30 @@
+<p-toast position="top-right" />
+
+<p-dialog
+  [(visible)]="isLoading"
+  [modal]="true"
+  [closable]="false"
+  [draggable]="false"
+  [resizable]="false"
+  [showHeader]="false"
+  styleClass="loading-dialog"
+>
+  <div class="loading-popup">
+    <p-progress-spinner
+      strokeWidth="4"
+      animationDuration=".8s"
+      [style]="{ width: '64px', height: '64px' }"
+    />
+    <div class="loading-title">Loading All Records...</div>
+    <div class="loading-subtitle">Fetching data from the API</div>
+  </div>
+</p-dialog>
+
 <div class="card">
-<p-table #all [value]="(listofIndians$ | async) ?? []"
-    [columns]="$safeNavigationMigration(_appService?.indianTableHeaderInformation)"
+  <p-table
+    #all
+    [value]="(listofIndians$ | async) ?? []"
+    [columns]="_appService?.indianTableHeaderInformation"
     [paginator]="true"
     [rows]="rows"
     [first]="first"
@@ -12,48 +36,68 @@
     [resizableColumns]="true"
     [showCurrentPageReport]="true"
     currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
-    [globalFilterFields]="['id', 'tribe', 'page', 'lastName', 'firstName', 'middleName', 'suffix', 'age', 'year', 'sex', 'source']"
-    (onPage)="pageChange($event)">
-      <ng-template #header>
-            <tr>
-                <th pResizableColumn pSortableColumn="id">ID <p-sort-icon field="id" /></th>
-                <th pResizableColumn pSortableColumn="tribe">Tribe <p-sort-icon field="tribe" /></th>
-                <th pResizableColumn pSortableColumn="page">Page <p-sort-icon field="page" /></th>
-                <th pResizableColumn pSortableColumn="lastName">LastName <p-sort-icon field="lastName" /></th>
-                <th pResizableColumn pSortableColumn="firstName">FirstName <p-sort-icon field="firstName" /></th>
-                <th pResizableColumn pSortableColumn="middleName">MiddleName <p-sort-icon field="middleName" /></th>
-                <th pResizableColumn pSortableColumn="suffix">Suffix <p-sort-icon field="suffix" /></th>
-                <th pResizableColumn pSortableColumn="age">Age <p-sort-icon field="age" /></th>
-                <th pResizableColumn pSortableColumn="year">Year <p-sort-icon field="year" /></th>
-                <th pResizableColumn pSortableColumn="sex">Sex <p-sort-icon field="sex" /></th>
-                <th pResizableColumn pSortableColumn="source">Source <p-sort-icon field="source" /></th>
-            </tr>
-        </ng-template>
+    [globalFilterFields]="[
+      'id', 'tribe', 'page', 'lastName', 'firstName', 'middleName',
+      'suffix', 'age', 'year', 'sex', 'source'
+    ]"
+    (onPage)="pageChange($event)"
+  >
+    <ng-template #header>
+      <tr>
+        <th pResizableColumn pSortableColumn="id">ID <p-sort-icon field="id" /></th>
+        <th pResizableColumn pSortableColumn="tribe">Tribe <p-sort-icon field="tribe" /></th>
+        <th pResizableColumn pSortableColumn="page">Page <p-sort-icon field="page" /></th>
+        <th pResizableColumn pSortableColumn="lastName">LastName <p-sort-icon field="lastName" /></th>
+        <th pResizableColumn pSortableColumn="firstName">FirstName <p-sort-icon field="firstName" /></th>
+        <th pResizableColumn pSortableColumn="middleName">MiddleName <p-sort-icon field="middleName" /></th>
+        <th pResizableColumn pSortableColumn="suffix">Suffix <p-sort-icon field="suffix" /></th>
+        <th pResizableColumn pSortableColumn="age">Age <p-sort-icon field="age" /></th>
+        <th pResizableColumn pSortableColumn="year">Year <p-sort-icon field="year" /></th>
+        <th pResizableColumn pSortableColumn="sex">Sex <p-sort-icon field="sex" /></th>
+        <th pResizableColumn pSortableColumn="source">Source <p-sort-icon field="source" /></th>
+        <th pResizableColumn pSortableColumn="tribeRelationship">Tribe Relationship <p-sort-icon field="tribeRelationship" /></th>
+      </tr>
+    </ng-template>
 
-        <ng-template #body let-indian>
-            <tr [ngClass]="getRowClass(indian?.lastName)">
-                <td>
-                    <a
-                        [routerLink]="['/app-indian-details']"
-                        routerLinkActive="active"
-                        ariaCurrentWhenActive="page"
-                        (click)="goToDetailPage(indian?.id ?? '', indian?.tribe ?? '')"
-                    >
-                        {{ indian?.id }}
-                    </a>
-                </td>
-                <td>{{ indian?.tribe }}</td>
-                <td>{{ indian?.page }}</td>
-                <td>{{ indian?.lastName }}</td>
-                <td>{{ indian?.firstName }}</td>
-                <td>{{ indian?.middleName }}</td>
-                <td>{{ indian?.suffix }}</td>
-                <td>{{ indian?.age }}</td>
-                <td>{{ indian?.year }}</td>
-                <td>{{ indian?.sex }}</td>
-                <td>{{ indian?.source }}</td>
-            </tr>
-        </ng-template>
-    </p-table>
+    <ng-template #body let-indian>
+      <tr [ngClass]="getRowClass(indian?.lastName)">
+        <td>
+          <a
+            [routerLink]="['/app-indian-details']"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="goToDetailPage(indian?.id ?? '', indian?.tribe ?? '', indian?.tribeRelationship ?? '')"
+          >
+            {{ indian?.id }}
+          </a>
+        </td>
+        <td>{{ indian?.tribe }}</td>
+        <td>{{ indian?.page }}</td>
+        <td>{{ indian?.lastName }}</td>
+        <td>{{ indian?.firstName }}</td>
+        <td>{{ indian?.middleName }}</td>
+        <td>{{ indian?.suffix }}</td>
+        <td>{{ indian?.age }}</td>
+        <td>{{ indian?.year }}</td>
+        <td>{{ indian?.sex }}</td>
+        <td>{{ indian?.source }}</td>
+        <td>{{ indian?.tribeRelationship }}</td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="11" class="text-center">
+          @if (hasError) {
+            Failed to load records.
+            <button type="button" class="retry-link" (click)="loadAllIndians()">Retry</button>
+          } @else if (!isLoading) {
+            No records found.
+          }
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
 </div>
+
 <p-contextmenu [model]="contextMenuItems" [global]="true" />

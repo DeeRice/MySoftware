@@ -31,7 +31,7 @@ namespace DawesRollViewerAPI.Model
 
         public string? Sex { get; set; }
         public string? Source { get; set; }
-
+        public string? TribeRelationship { get; set; }
     }
 
     public class DawesRollIndian : Indian
@@ -45,12 +45,13 @@ namespace DawesRollViewerAPI.Model
         public int? RollNum { get; set; }
 
         public string? CardLink { get; set; }
+        public string? CardImageLink { get; set; }
 
         public string? DocketLink { get; set; }
+        public string? DocketImageLink { get; set; }
 
         public string? Decision { get; set; }
 
-        public string? TribeRelationship { get; set; }
     }
 
     public class CatawbaRollIndian : Indian

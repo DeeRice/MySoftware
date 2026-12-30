@@ -18,4 +18,5 @@ export class CatawbaIndian {
     CensusLocation?: string;
     CensusLink?: string;
     CatawbaRollsLink?: string;
+    TribeRelationship!: string;
 }

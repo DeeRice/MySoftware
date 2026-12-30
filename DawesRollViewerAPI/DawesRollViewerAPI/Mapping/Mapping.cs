@@ -20,6 +20,7 @@ namespace DawesRollViewerAPI.Mapping
             indianViewModel.Year = indian.Year;
             indianViewModel.Sex = indian.Sex;
             indianViewModel.Source = indian.Source;
+            indianViewModel.TribeRelationship = indian.TribeRelationship;
             return indianViewModel;
         }
 
@@ -37,6 +38,7 @@ namespace DawesRollViewerAPI.Mapping
             indian.Year = indianViewModel.Year;
             indian.Sex = indianViewModel.Sex;
             indian.Source = indianViewModel.Source;
+            indian.TribeRelationship = indianViewModel.TribeRelationship;
             return indian;
         }
         public DawesRollIndianViewModel MapDawesRollEntityToDawesRollViewModel(DawesRollIndian indian)
@@ -57,8 +59,10 @@ namespace DawesRollViewerAPI.Mapping
             indianViewModel.RollNum = indian.RollNum;
             indianViewModel.Source = indian.Source;
             indianViewModel.Decision = indian.Decision;
-            indianViewModel.DocketLink = indian.DocketLink;
             indianViewModel.CardLink = indian.CardLink;
+            indianViewModel.CardImageLink = indian.CardImageLink;
+            indianViewModel.DocketLink = indian.DocketLink;
+            indianViewModel.DocketImageLink = indian.DocketImageLink;
             indianViewModel.TribeRelationship = indian.TribeRelationship;
             return indianViewModel;
         }
@@ -81,8 +85,10 @@ namespace DawesRollViewerAPI.Mapping
             indian.RollNum = indianViewModel.RollNum;
             indian.Source = indianViewModel.Source;
             indian.Decision = indianViewModel.Decision;
-            indian.DocketLink = indianViewModel.DocketLink;
             indian.CardLink = indianViewModel.CardLink;
+            indian.CardImageLink = indianViewModel.CardImageLink;
+            indian.DocketLink = indianViewModel.DocketLink;
+            indian.DocketImageLink = indianViewModel.DocketImageLink;
             indian.TribeRelationship = indianViewModel.TribeRelationship;
             return indian;
         }

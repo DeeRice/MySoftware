@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, isDevMode } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 import { DawesRollIndian } from '../model/dawes-roll-indian';
@@ -12,8 +12,8 @@ import { GuionMillerIndian } from '../model/guion-miller-indian';
 export class IndianDataService {
   isDebug = isDevMode();
   // public baseUrl ="";
-  public baseUrl = 'https://localhost:7103/DawesRollViewer'; // development url
-  // public baseUrl ="https://mysoftware-production.up.railway.app/DawesRollViewer"; // production url
+ // public baseUrl = 'https://localhost:7103/DawesRollViewer'; // development url
+  public baseUrl ="https://mysoftware-production.up.railway.app/DawesRollViewer"; // production url
   public getAllIndiansURL = 'GetAllIndians';
   public getAllGuionMillerIndiansURL = 'GetAllGuionMillerIndians';
   public getAllCherokeeIndiansURL = 'GetAllCherokeeIndians';
@@ -42,18 +42,24 @@ export class IndianDataService {
       .set('Accept', 'application/json');
   }
 
+  private buildByIdParams(indianID: number, tribeRelationship: string): HttpParams {
+    return new HttpParams()
+      .set('IndianID', indianID.toString())
+      .set('TribeRelationship', tribeRelationship);
+  }
+
   getGuionMillerIndianByID(
     indianID: number,
     tribeRelationship: string,
     errorMessage?: string
   ): Observable<GuionMillerIndian> | undefined {
     const obj = new GuionMillerIndian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<GuionMillerIndian>(
-        `${this.baseUrl}/${this.getGuionMillerIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<GuionMillerIndian>(`${this.baseUrl}/${this.getGuionMillerIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<GuionMillerIndian>('getGuionMillerIndianByID', obj, errorMessage)),
         map((response: GuionMillerIndian) => response)
@@ -66,12 +72,12 @@ export class IndianDataService {
     errorMessage?: string
   ): Observable<Indian> | undefined {
     const obj = new Indian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<Indian>(
-        `${this.baseUrl}/${this.getIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<Indian>(`${this.baseUrl}/${this.getIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<Indian>('getIndianByID', obj, errorMessage)),
         map((response: Indian) => response)
@@ -84,12 +90,12 @@ export class IndianDataService {
     errorMessage?: string
   ): Observable<CatawbaIndian> | undefined {
     const obj = new CatawbaIndian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<CatawbaIndian>(
-        `${this.baseUrl}/${this.getCatawbaIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<CatawbaIndian>(`${this.baseUrl}/${this.getCatawbaIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<CatawbaIndian>('getCatawbaIndianByID', obj, errorMessage)),
         map((response: CatawbaIndian) => response)
@@ -102,12 +108,12 @@ export class IndianDataService {
     errorMessage?: string
   ): Observable<DawesRollIndian> | undefined {
     const obj = new DawesRollIndian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<DawesRollIndian>(
-        `${this.baseUrl}/${this.getCherokeeIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<DawesRollIndian>(`${this.baseUrl}/${this.getCherokeeIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<DawesRollIndian>('getCherokeeIndianByID', obj, errorMessage)),
         map((response: DawesRollIndian) => response)
@@ -120,12 +126,12 @@ export class IndianDataService {
     errorMessage?: string
   ): Observable<DawesRollIndian> | undefined {
     const obj = new DawesRollIndian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<DawesRollIndian>(
-        `${this.baseUrl}/${this.getChoctawIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<DawesRollIndian>(`${this.baseUrl}/${this.getChoctawIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<DawesRollIndian>('getChoctawIndianByID', obj, errorMessage)),
         map((response: DawesRollIndian) => response)
@@ -138,12 +144,12 @@ export class IndianDataService {
     errorMessage?: string
   ): Observable<DawesRollIndian> | undefined {
     const obj = new DawesRollIndian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<DawesRollIndian>(
-        `${this.baseUrl}/${this.getChickasawIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<DawesRollIndian>(`${this.baseUrl}/${this.getChickasawIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<DawesRollIndian>('getChickasawIndianByID', obj, errorMessage)),
         map((response: DawesRollIndian) => response)
@@ -156,12 +162,12 @@ export class IndianDataService {
     errorMessage?: string
   ): Observable<DawesRollIndian> | undefined {
     const obj = new DawesRollIndian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<DawesRollIndian>(
-        `${this.baseUrl}/${this.getCreekIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<DawesRollIndian>(`${this.baseUrl}/${this.getCreekIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<DawesRollIndian>('getCreekIndianByID', obj, errorMessage)),
         map((response: DawesRollIndian) => response)
@@ -174,12 +180,12 @@ export class IndianDataService {
     errorMessage?: string
   ): Observable<DawesRollIndian> | undefined {
     const obj = new DawesRollIndian();
-    const encodedRelationship = encodeURIComponent(tribeRelationship);
+    const params = this.buildByIdParams(indianID, tribeRelationship);
     return this._httpClient
-      ?.get<DawesRollIndian>(
-        `${this.baseUrl}/${this.getSeminoleIndianByIDUrl}/${indianID}/${encodedRelationship}`,
-        { headers: this.getJsonHeaders() }
-      )
+      ?.get<DawesRollIndian>(`${this.baseUrl}/${this.getSeminoleIndianByIDUrl}`, {
+        headers: this.getJsonHeaders(),
+        params
+      })
       .pipe(
         catchError(this.handleError<DawesRollIndian>('getSeminoleIndianByID', obj, errorMessage)),
         map((response: DawesRollIndian) => response)
